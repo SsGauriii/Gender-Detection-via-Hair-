@@ -1,0 +1,6 @@
+{
+  "name": "HairLogic Lab",
+  "description": "End-to-end Long Hair Identification ML workbench with live portrait evaluation, face bounding box detection, conditional age-gated gender logic, and downloadable PyTorch/Streamlit repository.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
