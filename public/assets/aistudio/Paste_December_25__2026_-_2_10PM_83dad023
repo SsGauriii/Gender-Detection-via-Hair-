@@ -1,0 +1,1486 @@
+
+[     UTC     ] Logs for long-hair-identification-yf5nrhvn3papp8a6vjh27hz.streamlit.app/
+
+────────────────────────────────────────────────────────────────────────────────────────
+
+[08:26:18] 🚀 Starting up repository: 'long-hair-identification', branch: 'main', main module: 'app.py'
+
+[08:26:18] 🐙 Cloning repository...
+
+[08:26:19] 🐙 Cloning into '/mount/src/long-hair-identification'...
+
+[08:26:19] 🐙 Cloned repository!
+
+[08:26:19] 🐙 Pulling code changes from Github...
+
+[08:26:19] 📦 Processing dependencies...
+
+
+──────────────────────────────────────── uv ───────────────────────────────────────────
+
+
+Using uv pip install.
+
+Using Python 3.14.11 environment at: /home/adminuser/venv
+
+error: No solution found when resolving dependencies
+
+  cause: Because torch==2.5.1 has no wheels with a matching Python ABI tag (e.g., `cp314`) and you require torch==2.5.1, we can conclude that your requirements are unsatisfiable.
+
+
+hint:[2026-12-25 08:26:20.333316]  You require CPython 3.14 (`cp314`), but we only found wheels for `torch` (v2.5.1) with the following Python ABI tags: `cp39`, `cp310`, `cp311`, `cp312`, `cp313`
+
+Collecting certifi>=2026.10.19
+
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+
+Installing collected packages: certifi
+
+  Attempting uninstall: certifi
+
+    Found existing installation: certifi 2026.11.20
+
+    Uninstalling certifi-2026.11.20:
+
+      Successfully uninstalled certifi-2026.11.20
+
+Successfully installed certifi-2026.11.20
+
+Collecting pip>=26.2.2
+
+  Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+
+Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 91.6 MB/s  0:00:00[2026-12-25 08:26:22.008480] 
+
+Installing collected packages: pip
+
+  Attempting uninstall: pip
+
+    Found existing installation: pip 26.2.2
+
+    Uninstalling pip-26.2.2:
+
+      Successfully uninstalled pip-26.2.2
+
+Successfully installed pip-26.3.1
+
+Checking if Streamlit is installed
+
+Installing rich for an improved exception logging
+
+Using uv pip install.
+
+Using Python 3.14.11 environment at: /home/adminuser/venv
+
+Resolved 4 packages in 140ms
+
+Downloading pygments (1.2MiB)
+
+ Downloaded pygments
+
+Prepared 4 packages in 76ms
+
+Installed 4 packages in 16ms
+
+ + markdown-it-py==4[2026-12-25 08:26:24.672228] .4.0
+
+ + mdurl==0.1.2
+
+ + pygments==2.21.1
+
+ + rich==15.0.0
+
+
+────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+──────────────────────────────────────── pip ───────────────────────────────────────────
+
+
+Using standard pip install.
+
+Collecting streamlit==1.40.2 (from -r /mount/src/long-hair-identification/requirements.txt (line 1))
+
+  Downloading streamlit-1.40.2-py2.py3-none-any.whl.metadata (8.4 kB)
+
+ERROR: Ignored the following versions that require a different python version: 0.55.2 Requires-Python <3.5
+
+ERROR: Could not find a version that satisfies the requirement torch==2.5.1 (from versions: 2.9.0, 2.9.1, 2.10.0, 2.11.0, 2.12.0, 2.12.1, 2.13.0, 2.14.0, 2.14.1, 2.15.0, 2.16.0)
+
+ERROR: No matching distribution found for torch==2.5.1
+
+Collecting certifi>=2026.10.19
+
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+
+Installing collected packages: certifi
+
+  Attempting uninstall: certifi
+
+    Found existing installation: certifi 2026.11.20
+
+    Uninstalling certifi-2026.11.20:
+
+      Successfully uninstalled certifi-2026.11.20
+
+Successfully installed certifi-2026.11.20
+
+Collecting pip>=26.2.2
+
+  Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+
+Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 38.0 MB/s  0:00:00[2026-12-25 08:26:27.370739] 
+
+Installing collected packages: pip
+
+  Attempting uninstall: pip
+
+    Found existing installation: pip 26.3.1
+
+    Uninstalling pip-26.3.1:
+
+      Successfully uninstalled pip-26.3.1
+
+Successfully installed pip-26.3.1
+
+Checking if Streamlit is installed
+
+Installing rich for an improved exception logging
+
+Using standard pip install.
+
+Collecting rich>=10.14.0
+
+  Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+
+Collecting markdown-it-py>=2.2.0 (from rich>=10.14.0)
+
+  Downloading markdown_it_py-4.4.0-py3-none-any.whl.metadata (8.1 kB)
+
+Collecting pygments<3.0.0,>=2.13.0 (from rich>=10.14.0)
+
+  Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)
+
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=10.14.0)
+
+  Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+
+Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+
+Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
+
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 90.7 MB/s  0:00:00[2026-12-25 08:26:30.122040] 
+
+Downloading markdown_it_py-4.4.0-py3-none-any.whl (100 kB)
+
+Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+
+Installing collected packages: pygments, mdurl, markdown-it-py, rich
+
+  Attempting uninstall: pygments
+
+    Found existing installation: Pygments 2.21.1
+
+    Uninstalling Pygments-2.21.1:
+
+      Successfully uninstalled Pygments-2.21.1
+
+  Attempting uninstall: mdurl
+
+    Found existing installation: mdurl 0.1.2
+
+    Uninstalling mdurl-0.1.2:
+
+      Successfully uninstalled mdurl-0.1.2
+
+  Attempting uninstall: markdown-it-py
+
+    Found existing installation: markdown-it-py 4.4.0
+
+    Uninstalling markdown-it-py-4.4.0:
+
+      Successfully uninstalled markdown-it-py-4.4.0
+
+  Attempting uninstall: rich
+
+    Found existing installation: rich 15.0.0
+
+    Uninstalling rich-15.0.0:
+
+      Successfully uninstalled rich-15.0.0
+
+
+Successfully installed markdown-it-py-4.4.0 mdurl-0.1.2 pygments-2.21.1 rich-15.0.0
+
+
+────────────────────────────────────────────────────────────────────────────────────────
+
+
+[08:26:32] ❗️ installer returned a non-zero exit code
+
+[08:26:32] ❗️ Error during processing dependencies! Please fix the error and push an update, or try restarting the app.
+
+[08:29:56] 🐙 Pulling code changes from Github...
+
+[08:29:57] 📦 Processing dependencies...
+
+
+──────────────────────────────────────── uv ───────────────────────────────────────────
+
+
+Using uv pip install.
+
+Using Python 3.14.11 environment at: /home/adminuser/venv
+
+Resolved 67 packages in 343ms
+
+Downloading nvidia-cuda-runtime (2.2MiB)
+
+Downloading nvidia-nvshmem-cu13 (173.7MiB)
+
+Downloading nvidia-cusparselt-cu13 (162.3MiB)
+
+Downloading streamlit (11.0MiB)
+
+Downloading scipy (33.7MiB)
+
+Downloading nvidia-cufile (1.3MiB)
+
+Downloading nvidia-cuda-cccl (3.9MiB)
+
+Downloading numpy (15.0MiB)
+
+Downloading nvidia-cublas (386.1MiB)
+
+Downloading opencv-python-headless (60.8MiB)
+
+Downloading pillow (6.8MiB)
+
+Downloading nvidia-nccl-cu13 (291.0MiB)
+
+Downloading triton (272.4MiB)
+
+Downloading [2026-12-25 08:29:58.058845] networkx (2.0MiB)
+
+Downloading nvidia-cufft[2026-12-25 08:29:58.059159]  (208.1MiB)
+
+Downloading pyarrow (52.5MiB)
+
+Downloading nvidia-cuda-cupti (11.4MiB)
+
+Downloading nvidia-cusparse (144.0MiB)
+
+Downloading pandas [2026-12-25 08:29:58.060744] (11.5MiB)
+
+Downloading nvidia-cudnn-cu13 (492.9MiB)
+
+Downloading pydeck (12.5MiB)
+
+Downloading nvidia-cuda-nvrtc (44.8MiB)
+
+Downloading torchvision (7.2MiB)
+
+Downloading nvidia-nvjitlink (45.1MiB)[2026-12-25 08:29:58.062141] 
+
+Downloading nvidia-cusolver (217.4MiB)
+
+Downloading sympy (6.0MiB)
+
+Downloading cuda-bindings (8.0MiB)
+
+Downloading scikit-learn (9.1MiB)
+
+Downloading torch (521.8MiB)
+
+ Downloaded nvidia-cufile
+
+ Downloaded networkx
+
+ Downloaded nvidia-cuda-runtime
+
+ Downloaded nvidia-cuda-cccl
+
+ Downloaded sympy
+
+ Downloaded pillow
+
+ Downloaded torchvision
+
+ Downloaded cuda-bindings
+
+ Downloaded scikit-learn
+
+ Downloaded streamlit
+
+ Downloaded nvidia-cuda-cupti
+
+ Downloaded pandas
+
+ Downloaded pydeck
+
+ Downloaded numpy
+
+ Downloaded scipy
+
+ Downloaded nvidia-cuda-nvrtc
+
+ Downloaded nvidia-nvjitlink
+
+ Downloaded pyarrow
+
+ Downloaded opencv-python-headless
+
+ Downloaded nvidia-cusparse
+
+ Downloaded nvidia-cusparselt-cu13
+
+ Downloaded nvidia-nvshmem-cu13
+
+ Downloaded nvidia-cufft
+
+ Downloaded nvidia-cusolver
+
+ Downloaded triton
+
+ Downloaded nvidia-nccl-cu13
+
+ Downloaded nvidia-cublas
+
+ Downloaded nvidia-cudnn-cu13
+
+ Downloaded torch
+
+Prepared 66 packages in 32.73s
+
+Installed 66 packages in 521ms
+
+ + altair==6.4.0
+
+ + anyio==4.16.0
+
+ + attrs==26.1.0
+
+ + charset-normalizer==3.5.3
+
+ + click==8.5.1
+
+ + cloudpickle==3.1.3
+
+ + cuda-bindings==13.5.1
+
+ +[2026-12-25 08:30:31.281859]  cuda-pathfinder==1.10.2
+
+ + cuda-toolkit==13.2.2
+
+ + filelock==4.7.0
+
+ + fsspec==2026.9.0
+
+ + h11==0.16.0
+
+ + idna[2026-12-25 08:30:31.282070] ==3.22
+
+ + itsdangerous==2.2.0
+
+ + jinja2==3.1.6
+
+ + joblib==1.6.0
+
+ + jsonschema==4.26.0
+
+ + jsonschema-specifications==2025.9.1
+
+ + markupsafe==3.0.4
+
+ + mpmath==1.3.0
+
+ + narwhals==2.31.0[2026-12-25 08:30:31.282644] 
+
+ + networkx==3.7
+
+ + numpy==2.5.5
+
+ + nvidia-cublas==13.4.[2026-12-25 08:30:31.282910] 3.11
+
+ + nvidia-cuda-cccl==13.3.5.0.6
+
+ + nvidia-cuda-cupti==13.2.86
+
+ + nvidia-cuda-nvrtc==13.2.86
+
+ + nvidia-cuda-runtime[2026-12-25 08:30:31.283147] ==13.2.86
+
+ + nvidia-cudnn-cu13==9.28.1.4
+
+ + nvidia-cufft==12.2.0.57
+
+ [2026-12-25 08:30:31.283318] + nvidia-cufile==1.17.1.22
+
+ + nvidia-cusolver==12.2.0.11
+
+ + nvidia-cusparse==12.7.10.12
+
+ + nvidia-cusparselt-cu13[2026-12-25 08:30:31.283477] ==0.8.1.post1
+
+ + nvidia-nccl-cu13==2.32.3
+
+ + nvidia-nvjitlink==13.5.79
+
+ + nvidia-nvshmem-cu13==3.8[2026-12-25 08:30:31.283680] .0
+
+ + nvidia-nvtx==13.2.86
+
+ + opencv-python-headless==5.1.0.95
+
+ + packaging==26.4
+
+ + pandas==3.1[2026-12-25 08:30:31.283840] .2
+
+ + pillow==13.0.0
+
+ + protobuf==7.37.1
+
+ + pyarrow==26.0.1
+
+ + [2026-12-25 08:30:31.284001] pydeck==0.9.4
+
+ + python-dateutil==4.0.0
+
+ + python-multipart==0.0.37
+
+ + referencing==0.37.0
+
+ + requests==2.34.[2026-12-25 08:30:31.284162] 2
+
+ + rpds-py==2026.12.2
+
+ + scikit-learn==1.10.0
+
+ + scipy==1.18.1
+
+ + setuptools==84.2.1
+
+ + starlette==1.11.2
+
+ +[2026-12-25 08:30:31.284343]  streamlit==1.69.0
+
+ + sympy==1.14.0
+
+ + threadpoolctl==3.8.0[2026-12-25 08:30:31.284488] 
+
+ + torch==2.16.0
+
+ + torchvision==0.29.2
+
+ + triton==3.9.0
+
+ + typing-extensions==4.16.0
+
+ + tzdata==2026.6
+
+ + urllib3==2.8.1
+
+ + uvicorn==0.58.0
+
+ + watchdog==7.1.1
+
+ +[2026-12-25 08:30:31.284807]  websockets==17.4
+
+Collecting certifi>=2026.10.19
+
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+
+Installing collected packages: certifi
+
+  Attempting uninstall: certifi
+
+    Found existing installation: certifi 2026.11.20
+
+    Uninstalling certifi-2026.11.20:
+
+      Successfully uninstalled certifi-2026.11.20
+
+Successfully installed certifi-2026.11.20
+
+Collecting pip>=26.2.2
+
+  Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+
+Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 99.5 MB/s  0:00:00[2026-12-25 08:30:33.162437] 
+
+Installing collected packages: pip
+
+  Attempting uninstall: pip
+
+    Found existing installation: pip 26.3.1
+
+    Uninstalling pip-26.3.1:
+
+      Successfully uninstalled pip-26.3.1
+
+Successfully installed pip-26.3.1
+
+Checking if Streamlit is installed
+
+Found Streamlit version 1.69.0 in the environment
+
+Installing rich for an improved exception logging
+
+Using uv pip install.
+
+Using Python 3.14.11 environment at: /home/adminuser/venv
+
+Checked 1 package in 7ms
+
+
+────────────────────────────────────────────────────────────────────────────────────────
+
+
+[08:30:39] 🐍 Python dependencies were installed from /mount/src/long-hair-identification/requirements.txt using uv.
+
+[08:30:39] 📦 Processed dependencies!
+
+2026-12-25 08:30:41.289 Uvicorn server started on :::8501
+
+
+
+
+[08:30:41] 🔄 Updated app!
+
+100.0%2026-12-25 08:31:01.160976] 
+
+Downloading: "https://download.pytorch.org/models/mobilenet_v2-7ebf99e0.pth" to /home/appuser/.cache/torch/hub/checkpoints/mobilenet_v2-7ebf99e0.pth
+
+────────────────────── Traceback (most recent call last) ───────────────────────
+
+  /home/adminuser/venv/lib/python3.14/site-packages/streamlit/runtime/scriptru  
+
+  nner/exec_code.py:136 in exec_func_with_error_handling                        
+
+                                                                                
+
+  /home/adminuser/venv/lib/python3.14/site-packages/streamlit/runtime/scriptru  
+
+  nner/script_runner.py:1011 in code_to_exec                                    
+
+                                                                                
+
+  /mount/src/long-hair-identification/app.py:210 in <module>                    
+
+                                                                                
+
+    207                                                                         
+
+    208                                                                         
+
+    209 if __name__ == "__main__":                                              
+
+  ❱ 210 │   main()                                                              
+
+    211                                                                         
+
+                                                                                
+
+  /mount/src/long-hair-identification/app.py:145 in main                        
+
+                                                                                
+
+    142 │   │   if active_image is None:                                        
+
+    143 │   │   │   st.info("Upload a portrait image above or click one of the  
+
+    144 │   │   else:                                                           
+
+  ❱ 145 │   │   │   result = predictor.predict(active_image, draw_hair_roi=sho  
+
+    146 │   │   │                                                               
+
+    147 │   │   │   # In fallback mode on bundled samples, display calibrated   
+
+    148 │   │   │   if predictor.meta.get("is_demo_weights", True) and active_  
+
+                                                                                
+
+  /home/adminuser/venv/lib/python3.14/site-packages/torch/utils/_contextlib.py  
+
+  :157 in no_grad                                                               
+
+                                                                                
+
+    154 │   def decorate_context(*args, **kwargs):                              
+
+    155 │   │   # pyrefly: ignore [bad-context-manager]                         
+
+    156 │   │   with ctx_factory():                                             
+
+  ❱ 157 │   │   │   return func(*args, **kwargs)                                
+
+    158 │                                                                       
+
+    159 │   _set_stack_frame_name(decorate_context, ctx_name)                   
+
+    160 │   return decorate_context                                             
+
+                                                                                
+
+  /mount/src/long-hair-identification/inference.py:53 in predict                
+
+                                                                                
+
+     50 │   @torch.no_grad()                                                    
+
+     51 │   def predict(self, image: Image.Image, draw_hair_roi: bool = True)   
+
+     52 │   │   t0 = time.perf_counter()                                        
+
+  ❱  53 │   │   detection = detect_face_and_crop(image)                         
+
+     54 │   │   input_tensor = self.transform(detection["cropped_pil"]).unsque  
+
+     55 │   │                                                                   
+
+     56 │   │   outputs = self.model(input_tensor)                              
+
+                                                                                
+
+  /mount/src/long-hair-identification/utils.py:69 in detect_face_and_crop       
+
+                                                                                
+
+     66 │   img_h, img_w = rgb.shape[:2]                                        
+
+     67 │   gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)                        
+
+     68 │                                                                       
+
+  ❱  69 │   cascade = _get_face_cascade()                                       
+
+     70 │   min_dim = max(40, int(min(img_h, img_w) * 0.12))                    
+
+     71 │   faces = cascade.detectMultiScale(                                   
+
+     72 │   │   gray,                                                           
+
+                                                                                
+
+  /mount/src/long-hair-identification/utils.py:48 in _get_face_cascade          
+
+                                                                                
+
+     45                                                                         
+
+     46 def _get_face_cascade() -> cv2.CascadeClassifier:                       
+
+     47 │   cascade_path = cv2.data.haarcascades + "haarcascade_frontalface_de  
+
+  ❱  48 │   return cv2.CascadeClassifier(cascade_path)                          
+
+     49                                                                         
+
+     50                                                                         
+
+     51 def detect_face_and_crop(                                               
+
+────────────────────────────────────────────────────────────────────────────────
+
+AttributeError: module 'cv2' has no attribute 'CascadeClassifier'
+
+────────────────────── Traceback (most recent call last) ───────────────────────
+
+  /home/adminuser/venv/lib/python3.14/site-packages/streamlit/runtime/scriptru  
+
+  nner/exec_code.py:136 in exec_func_with_error_handling                        
+
+                                                                                
+
+  /home/adminuser/venv/lib/python3.14/site-packages/streamlit/runtime/scriptru  
+
+  nner/script_runner.py:1011 in code_to_exec                                    
+
+                                                                                
+
+  /mount/src/long-hair-identification/app.py:210 in <module>                    
+
+                                                                                
+
+    207                                                                         
+
+    208                                                                         
+
+    209 if __name__ == "__main__":                                              
+
+  ❱ 210 │   main()                                                              
+
+    211                                                                         
+
+                                                                                
+
+  /mount/src/long-hair-identification/app.py:145 in main                        
+
+                                                                                
+
+    142 │   │   if active_image is None:                                        
+
+    143 │   │   │   st.info("Upload a portrait image above or click one of the  
+
+    144 │   │   else:                                                           
+
+  ❱ 145 │   │   │   result = predictor.predict(active_image, draw_hair_roi=sho  
+
+    146 │   │   │                                                               
+
+    147 │   │   │   # In fallback mode on bundled samples, display calibrated   
+
+    148 │   │   │   if predictor.meta.get("is_demo_weights", True) and active_  
+
+                                                                                
+
+  /home/adminuser/venv/lib/python3.14/site-packages/torch/utils/_contextlib.py  
+
+  :157 in no_grad                                                               
+
+                                                                                
+
+    154 │   def decorate_context(*args, **kwargs):                              
+
+    155 │   │   # pyrefly: ignore [bad-context-manager]                         
+
+    156 │   │   with ctx_factory():                                             
+
+  ❱ 157 │   │   │   return func(*args, **kwargs)                                
+
+    158 │                                                                       
+
+    159 │   _set_stack_frame_name(decorate_context, ctx_name)                   
+
+    160 │   return decorate_context                                             
+
+                                                                                
+
+  /mount/src/long-hair-identification/inference.py:53 in predict                
+
+                                                                                
+
+     50 │   @torch.no_grad()                                                    
+
+     51 │   def predict(self, image: Image.Image, draw_hair_roi: bool = True)   
+
+     52 │   │   t0 = time.perf_counter()                                        
+
+  ❱  53 │   │   detection = detect_face_and_crop(image)                         
+
+     54 │   │   input_tensor = self.transform(detection["cropped_pil"]).unsque  
+
+     55 │   │                                                                   
+
+     56 │   │   outputs = self.model(input_tensor)                              
+
+                                                                                
+
+  /mount/src/long-hair-identification/utils.py:69 in detect_face_and_crop       
+
+                                                                                
+
+     66 │   img_h, img_w = rgb.shape[:2]                                        
+
+     67 │   gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)                        
+
+     68 │                                                                       
+
+  ❱  69 │   cascade = _get_face_cascade()                                       
+
+     70 │   min_dim = max(40, int(min(img_h, img_w) * 0.12))                    
+
+     71 │   faces = cascade.detectMultiScale(                                   
+
+     72 │   │   gray,                                                           
+
+                                                                                
+
+  /mount/src/long-hair-identification/utils.py:48 in _get_face_cascade          
+
+                                                                                
+
+     45                                                                         
+
+     46 def _get_face_cascade() -> cv2.CascadeClassifier:                       
+
+     47 │   cascade_path = cv2.data.haarcascades + "haarcascade_frontalface_de  
+
+  ❱  48 │   return cv2.CascadeClassifier(cascade_path)                          
+
+     49                                                                         
+
+     50                                                                         
+
+     51 def detect_face_and_crop(                                               
+
+────────────────────────────────────────────────────────────────────────────────
+
+AttributeError: module 'cv2' has no attribute 'CascadeClassifier'
+
+────────────────────── Traceback (most recent call last) ───────────────────────
+
+  /home/adminuser/venv/lib/python3.14/site-packages/streamlit/runtime/scriptru  
+
+  nner/exec_code.py:136 in exec_func_with_error_handling                        
+
+                                                                                
+
+  /home/adminuser/venv/lib/python3.14/site-packages/streamlit/runtime/scriptru  
+
+  nner/script_runner.py:1011 in code_to_exec                                    
+
+                                                                                
+
+  /mount/src/long-hair-identification/app.py:210 in <module>                    
+
+                                                                                
+
+    207                                                                         
+
+    208                                                                         
+
+    209 if __name__ == "__main__":                                              
+
+  ❱ 210 │   main()                                                              
+
+    211                                                                         
+
+                                                                                
+
+  /mount/src/long-hair-identification/app.py:145 in main                        
+
+                                                                                
+
+    142 │   │   if active_image is None:                                        
+
+    143 │   │   │   st.info("Upload a portrait image above or click one of the  
+
+    144 │   │   else:                                                           
+
+  ❱ 145 │   │   │   result = predictor.predict(active_image, draw_hair_roi=sho  
+
+    146 │   │   │                                                               
+
+    147 │   │   │   # In fallback mode on bundled samples, display calibrated   
+
+    148 │   │   │   if predictor.meta.get("is_demo_weights", True) and active_  
+
+                                                                                
+
+  /home/adminuser/venv/lib/python3.14/site-packages/torch/utils/_contextlib.py  
+
+  :157 in no_grad                                                               
+
+                                                                                
+
+    154 │   def decorate_context(*args, **kwargs):                              
+
+    155 │   │   # pyrefly: ignore [bad-context-manager]                         
+
+    156 │   │   with ctx_factory():                                             
+
+  ❱ 157 │   │   │   return func(*args, **kwargs)                                
+
+    158 │                                                                       
+
+    159 │   _set_stack_frame_name(decorate_context, ctx_name)                   
+
+    160 │   return decorate_context                                             
+
+                                                                                
+
+  /mount/src/long-hair-identification/inference.py:53 in predict                
+
+                                                                                
+
+     50 │   @torch.no_grad()                                                    
+
+     51 │   def predict(self, image: Image.Image, draw_hair_roi: bool = True)   
+
+     52 │   │   t0 = time.perf_counter()                                        
+
+  ❱  53 │   │   detection = detect_face_and_crop(image)                         
+
+     54 │   │   input_tensor = self.transform(detection["cropped_pil"]).unsque  
+
+     55 │   │                                                                   
+
+     56 │   │   outputs = self.model(input_tensor)                              
+
+                                                                                
+
+  /mount/src/long-hair-identification/utils.py:69 in detect_face_and_crop       
+
+                                                                                
+
+     66 │   img_h, img_w = rgb.shape[:2]                                        
+
+     67 │   gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)                        
+
+     68 │                                                                       
+
+  ❱  69 │   cascade = _get_face_cascade()                                       
+
+     70 │   min_dim = max(40, int(min(img_h, img_w) * 0.12))                    
+
+     71 │   faces = cascade.detectMultiScale(                                   
+
+     72 │   │   gray,                                                           
+
+                                                                                
+
+  /mount/src/long-hair-identification/utils.py:48 in _get_face_cascade          
+
+                                                                                
+
+     45                                                                         
+
+     46 def _get_face_cascade() -> cv2.CascadeClassifier:                       
+
+     47 │   cascade_path = cv2.data.haarcascades + "haarcascade_frontalface_de  
+
+  ❱  48 │   return cv2.CascadeClassifier(cascade_path)                          
+
+     49                                                                         
+
+     50                                                                         
+
+     51 def detect_face_and_crop(                                               
+
+────────────────────────────────────────────────────────────────────────────────
+
+AttributeError: module 'cv2' has no attribute 'CascadeClassifier'
+
+────────────────────── Traceback (most recent call last) ───────────────────────
+
+  /home/adminuser/venv/lib/python3.14/site-packages/streamlit/runtime/scriptru  
+
+  nner/exec_code.py:136 in exec_func_with_error_handling                        
+
+                                                                                
+
+  /home/adminuser/venv/lib/python3.14/site-packages/streamlit/runtime/scriptru  
+
+  nner/script_runner.py:1011 in code_to_exec                                    
+
+                                                                                
+
+  /mount/src/long-hair-identification/app.py:210 in <module>                    
+
+                                                                                
+
+    207                                                                         
+
+    208                                                                         
+
+    209 if __name__ == "__main__":                                              
+
+  ❱ 210 │   main()                                                              
+
+    211                                                                         
+
+                                                                                
+
+  /mount/src/long-hair-identification/app.py:145 in main                        
+
+                                                                                
+
+    142 │   │   if active_image is None:                                        
+
+    143 │   │   │   st.info("Upload a portrait image above or click one of the  
+
+    144 │   │   else:                                                           
+
+  ❱ 145 │   │   │   result = predictor.predict(active_image, draw_hair_roi=sho  
+
+    146 │   │   │                                                               
+
+    147 │   │   │   # In fallback mode on bundled samples, display calibrated   
+
+    148 │   │   │   if predictor.meta.get("is_demo_weights", True) and active_  
+
+                                                                                
+
+  /home/adminuser/venv/lib/python3.14/site-packages/torch/utils/_contextlib.py  
+
+  :157 in no_grad                                                               
+
+                                                                                
+
+    154 │   def decorate_context(*args, **kwargs):                              
+
+    155 │   │   # pyrefly: ignore [bad-context-manager]                         
+
+    156 │   │   with ctx_factory():                                             
+
+  ❱ 157 │   │   │   return func(*args, **kwargs)                                
+
+    158 │                                                                       
+
+    159 │   _set_stack_frame_name(decorate_context, ctx_name)                   
+
+    160 │   return decorate_context                                             
+
+                                                                                
+
+  /mount/src/long-hair-identification/inference.py:53 in predict                
+
+                                                                                
+
+     50 │   @torch.no_grad()                                                    
+
+     51 │   def predict(self, image: Image.Image, draw_hair_roi: bool = True)   
+
+     52 │   │   t0 = time.perf_counter()                                        
+
+  ❱  53 │   │   detection = detect_face_and_crop(image)                         
+
+     54 │   │   input_tensor = self.transform(detection["cropped_pil"]).unsque  
+
+     55 │   │                                                                   
+
+     56 │   │   outputs = self.model(input_tensor)                              
+
+                                                                                
+
+  /mount/src/long-hair-identification/utils.py:69 in detect_face_and_crop       
+
+                                                                                
+
+     66 │   img_h, img_w = rgb.shape[:2]                                        
+
+     67 │   gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)                        
+
+     68 │                                                                       
+
+  ❱  69 │   cascade = _get_face_cascade()                                       
+
+     70 │   min_dim = max(40, int(min(img_h, img_w) * 0.12))                    
+
+     71 │   faces = cascade.detectMultiScale(                                   
+
+     72 │   │   gray,                                                           
+
+                                                                                
+
+  /mount/src/long-hair-identification/utils.py:48 in _get_face_cascade          
+
+                                                                                
+
+     45                                                                         
+
+     46 def _get_face_cascade() -> cv2.CascadeClassifier:                       
+
+     47 │   cascade_path = cv2.data.haarcascades + "haarcascade_frontalface_de  
+
+  ❱  48 │   return cv2.CascadeClassifier(cascade_path)                          
+
+     49                                                                         
+
+     50                                                                         
+
+     51 def detect_face_and_crop(                                               
+
+────────────────────────────────────────────────────────────────────────────────
+
+AttributeError: module 'cv2' has no attribute 'CascadeClassifier'
+
+────────────────────── Traceback (most recent call last) ───────────────────────
+
+  /home/adminuser/venv/lib/python3.14/site-packages/streamlit/runtime/scriptru  
+
+  nner/exec_code.py:136 in exec_func_with_error_handling                        
+
+                                                                                
+
+  /home/adminuser/venv/lib/python3.14/site-packages/streamlit/runtime/scriptru  
+
+  nner/script_runner.py:1011 in code_to_exec                                    
+
+                                                                                
+
+  /mount/src/long-hair-identification/app.py:210 in <module>                    
+
+                                                                                
+
+    207                                                                         
+
+    208                                                                         
+
+    209 if __name__ == "__main__":                                              
+
+  ❱ 210 │   main()                                                              
+
+    211                                                                         
+
+                                                                                
+
+  /mount/src/long-hair-identification/app.py:145 in main                        
+
+                                                                                
+
+    142 │   │   if active_image is None:                                        
+
+    143 │   │   │   st.info("Upload a portrait image above or click one of the  
+
+    144 │   │   else:                                                           
+
+  ❱ 145 │   │   │   result = predictor.predict(active_image, draw_hair_roi=sho  
+
+    146 │   │   │                                                               
+
+    147 │   │   │   # In fallback mode on bundled samples, display calibrated   
+
+    148 │   │   │   if predictor.meta.get("is_demo_weights", True) and active_  
+
+                                                                                
+
+  /home/adminuser/venv/lib/python3.14/site-packages/torch/utils/_contextlib.py  
+
+  :157 in no_grad                                                               
+
+                                                                                
+
+    154 │   def decorate_context(*args, **kwargs):                              
+
+    155 │   │   # pyrefly: ignore [bad-context-manager]                         
+
+    156 │   │   with ctx_factory():                                             
+
+  ❱ 157 │   │   │   return func(*args, **kwargs)                                
+
+    158 │                                                                       
+
+    159 │   _set_stack_frame_name(decorate_context, ctx_name)                   
+
+    160 │   return decorate_context                                             
+
+                                                                                
+
+  /mount/src/long-hair-identification/inference.py:53 in predict                
+
+                                                                                
+
+     50 │   @torch.no_grad()                                                    
+
+     51 │   def predict(self, image: Image.Image, draw_hair_roi: bool = True)   
+
+     52 │   │   t0 = time.perf_counter()                                        
+
+  ❱  53 │   │   detection = detect_face_and_crop(image)                         
+
+     54 │   │   input_tensor = self.transform(detection["cropped_pil"]).unsque  
+
+     55 │   │                                                                   
+
+     56 │   │   outputs = self.model(input_tensor)                              
+
+                                                                                
+
+  /mount/src/long-hair-identification/utils.py:69 in detect_face_and_crop       
+
+                                                                                
+
+     66 │   img_h, img_w = rgb.shape[:2]                                        
+
+     67 │   gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)                        
+
+     68 │                                                                       
+
+  ❱  69 │   cascade = _get_face_cascade()                                       
+
+     70 │   min_dim = max(40, int(min(img_h, img_w) * 0.12))                    
+
+     71 │   faces = cascade.detectMultiScale(                                   
+
+     72 │   │   gray,                                                           
+
+                                                                                
+
+  /mount/src/long-hair-identification/utils.py:48 in _get_face_cascade          
+
+                                                                                
+
+     45                                                                         
+
+     46 def _get_face_cascade() -> cv2.CascadeClassifier:                       
+
+     47 │   cascade_path = cv2.data.haarcascades + "haarcascade_frontalface_de  
+
+  ❱  48 │   return cv2.CascadeClassifier(cascade_path)                          
+
+     49                                                                         
+
+     50                                                                         
+
+     51 def detect_face_and_crop(                                               
+
+────────────────────────────────────────────────────────────────────────────────
+
+AttributeError: module 'cv2' has no attribute 'CascadeClassifier'
+
+[08:38:15] 🐙 Pulling code changes from Github...
+
+[08:38:16] 📦 Processing dependencies...
+
+[08:38:16] 📦 Processed dependencies!
+
+2026-12-25 08:38:16.432 Please replace `use_container_width` with `width`.
+
+
+`use_container_width` will be removed after 2025-12-31.
+
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+
+2026-12-25 08:38:16.438 Please replace `use_container_width` with `width`.
+
+
+`use_container_width` will be removed after 2025-12-31.
+
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+
+2026-12-25 08:38:16.442 Please replace `use_container_width` with `width`.
+
+
+`use_container_width` will be removed after 2025-12-31.
+
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+
+2026-12-25 08:38:16.446 Please replace `use_container_width` with `width`.
+
+
+`use_container_width` will be removed after 2025-12-31.
+
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+
+[08:38:17] 🔄 Updated app!
+
+[08:39:08] 🐙 Pulling code changes from Github...
+
+2026-12-25 08:39:09.424 Please replace `use_container_width` with `width`.
+
+
+`use_container_width` will be removed after 2025-12-31.
+
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+
+2026-12-25 08:39:09.428 Please replace `use_container_width` with `width`.
+
+
+`use_container_width` will be removed after 2025-12-31.
+
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+
+2026-12-25 08:39:09.434 Please replace `use_container_width` with `width`.
+
+
+`use_container_width` will be removed after 2025-12-31.
+
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+
+2026-12-25 08:39:09.438 Please replace `use_container_width` with `width`.
+
+
+`use_container_width` will be removed after 2025-12-31.
+
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+
+[08:39:09] 📦 Processing dependencies...
+
+[08:39:09] 📦 Processed dependencies!
+
+[08:39:10] 🔄 Updated app!
+
+2026-12-25 08:39:30.783 Please replace `use_container_width` with `width`.
+
+
+`use_container_width` will be removed after 2025-12-31.
+
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+
+2026-12-25 08:39:30.787 Please replace `use_container_width` with `width`.
+
+
+`use_container_width` will be removed after 2025-12-31.
+
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+
+2026-12-25 08:39:30.791 Please replace `use_container_width` with `width`.
+
+
+`use_container_width` will be removed after 2025-12-31.
+
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+
+2026-12-25 08:39:30.795 Please replace `use_container_width` with `width`.
+
+
+`use_container_width` will be removed after 2025-12-31.
+
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+
+────────────────────── Traceback (most recent call last) ───────────────────────
+
+  /home/adminuser/venv/lib/python3.14/site-packages/streamlit/runtime/scriptru  
+
+  nner/exec_code.py:136 in exec_func_with_error_handling                        
+
+                                                                                
+
+  /home/adminuser/venv/lib/python3.14/site-packages/streamlit/runtime/scriptru  
+
+  nner/script_runner.py:1011 in code_to_exec                                    
+
+                                                                                
+
+  /mount/src/long-hair-identification/app.py:748 in <module>                    
+
+                                                                                
+
+    745                                                                         
+
+    746                                                                         
+
+    747 if __name__ == "__main__":                                              
+
+  ❱ 748 │   main()                                                              
+
+    749                                                                         
+
+                                                                                
+
+  /mount/src/long-hair-identification/app.py:519 in main                        
+
+                                                                                
+
+    516 │   │   │   active_image = load_sample_image(active_sample_meta)        
+
+    517 │   │                                                                   
+
+    518 │   │   if active_image is not None:                                    
+
+  ❱ 519 │   │   │   result = predictor.predict(                                 
+
+    520 │   │   │   │   active_image,                                           
+
+    521 │   │   │   │   draw_hair_roi=show_hair_box,                            
+
+    522 │   │   │   )                                                           
+
+                                                                                
+
+  /home/adminuser/venv/lib/python3.14/site-packages/torch/utils/_contextlib.py  
+
+  :157 in no_grad                                                               
+
+                                                                                
+
+    154 │   def decorate_context(*args, **kwargs):                              
+
+    155 │   │   # pyrefly: ignore [bad-context-manager]                         
+
+    156 │   │   with ctx_factory():                                             
+
+  ❱ 157 │   │   │   return func(*args, **kwargs)                                
+
+    158 │                                                                       
+
+    159 │   _set_stack_frame_name(decorate_context, ctx_name)                   
+
+    160 │   return decorate_context                                             
+
+                                                                                
+
+  /mount/src/long-hair-identification/inference.py:53 in predict                
+
+                                                                                
+
+     50 │   @torch.no_grad()                                                    
+
+     51 │   def predict(self, image: Image.Image, draw_hair_roi: bool = True)   
+
+     52 │   │   t0 = time.perf_counter()                                        
+
+  ❱  53 │   │   detection = detect_face_and_crop(image)                         
+
+     54 │   │   input_tensor = self.transform(detection["cropped_pil"]).unsque  
+
+     55 │   │                                                                   
+
+     56 │   │   outputs = self.model(input_tensor)                              
+
+                                                                                
+
+  /mount/src/long-hair-identification/utils.py:69 in detect_face_and_crop       
+
+                                                                                
+
+     66 │   img_h, img_w = rgb.shape[:2]                                        
+
+     67 │   gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)                        
+
+     68 │                                                                       
+
+  ❱  69 │   cascade = _get_face_cascade()                                       
+
+     70 │   min_dim = max(40, int(min(img_h, img_w) * 0.12))                    
+
+     71 │   faces = cascade.detectMultiScale(                                   
+
+     72 │   │   gray,                                                           
+
+                                                                                
+
+  /mount/src/long-hair-identification/utils.py:48 in _get_face_cascade          
+
+                                                                                
+
+     45                                                                         
+
+     46 def _get_face_cascade() -> cv2.CascadeClassifier:                       
+
+     47 │   cascade_path = cv2.data.haarcascades + "haarcascade_frontalface_de  
+
+  ❱  48 │   return cv2.CascadeClassifier(cascade_path)                          
+
+     49                                                                         
+
+     50                                                                         
+
+     51 def detect_face_and_crop(                                               
+
+────────────────────────────────────────────────────────────────────────────────
+
+AttributeError: module 'cv2' has no attribute 'CascadeClassifier'
+
+main
+ssgauriii/long-hair-identification/main/app.py
+
+

@@ -240,15 +240,15 @@ export default function App() {
   }, [handleSelectSample]);
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
+    <div className="min-h-screen bg-[#F6F7F8] text-[#18181B]">
       {/* Strict 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-30 border-b border-[#E4E6E9] bg-white/95 backdrop-blur-sm">
         <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
           {/* Zone 1: Single-line brand wordmark */}
           <button
             type="button"
             onClick={() => setActiveTab('evaluator')}
-            className="text-base font-bold tracking-tight text-[#0F172A] whitespace-nowrap shrink-0"
+            className="text-base font-bold tracking-tight text-[#18181B] whitespace-nowrap shrink-0"
           >
             HairLogic Lab
           </button>
@@ -264,8 +264,8 @@ export default function App() {
                   onClick={() => setActiveTab(item.id)}
                   className={`border-b-2 py-4 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                     active
-                      ? 'border-[#1D4ED8] text-[#0F172A]'
-                      : 'border-transparent text-[#64748B] hover:text-[#0F172A]'
+                      ? 'border-[#27272A] text-[#18181B]'
+                      : 'border-transparent text-[#71717A] hover:text-[#18181B]'
                   }`}
                 >
                   {item.label}
@@ -279,7 +279,7 @@ export default function App() {
             type="button"
             onClick={handleDownloadZip}
             disabled={zipBusy}
-            className="inline-flex items-center gap-2 bg-[#1D4ED8] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#1E40AF] disabled:opacity-60 whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 bg-[#27272A] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3F3F46] disabled:opacity-60 whitespace-nowrap shrink-0"
           >
             <Download className="h-3.5 w-3.5" />
             {zipBusy ? 'Exporting...' : 'Download ZIP'}
@@ -288,7 +288,7 @@ export default function App() {
 
         {/* Mobile Secondary Nav Row */}
         <nav
-          className="flex items-center gap-1 overflow-x-auto border-t border-[#F1F5F9] px-4 md:hidden"
+          className="flex items-center gap-1 overflow-x-auto border-t border-[#F0F1F3] px-4 md:hidden"
           aria-label="Mobile navigation"
         >
           {NAV_ITEMS.map((item) => {
@@ -300,8 +300,8 @@ export default function App() {
                 onClick={() => setActiveTab(item.id)}
                 className={`border-b-2 px-3 py-2.5 text-xs font-medium whitespace-nowrap shrink-0 ${
                   active
-                    ? 'border-[#1D4ED8] text-[#0F172A]'
-                    : 'border-transparent text-[#64748B]'
+                    ? 'border-[#27272A] text-[#18181B]'
+                    : 'border-transparent text-[#71717A]'
                 }`}
               >
                 {item.label}
@@ -315,27 +315,27 @@ export default function App() {
       <main className="mx-auto max-w-[1360px] px-4 py-7 sm:px-6 lg:px-8">
         {/* Compact View Lead-in on Evaluator */}
         {activeTab === 'evaluator' && (
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-[#E2E8F0] pb-4">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-[#E4E6E9] pb-4">
             <div className="space-y-1">
-              <h1 className="text-2xl font-bold tracking-tight text-[#0F172A] text-balance">
+              <h1 className="text-2xl font-bold tracking-tight text-[#18181B] text-balance">
                 Long Hair Identification Workbench
               </h1>
-              <p className="max-w-2xl text-xs leading-relaxed text-[#64748B]">
+              <p className="max-w-2xl text-xs leading-relaxed text-[#71717A]">
                 Detects faces, estimates age, hair length, and biological gender, then overrides
                 gender strictly by hair length only for ages{' '}
-                <span className="font-mono text-[#0F172A] tabular-nums">20–30</span> inclusive.
+                <span className="font-mono text-[#18181B] tabular-nums">20–30</span> inclusive.
                 {IS_STATIC_PAGES &&
                   ' Static GitHub Pages mode evaluates built-in sample portraits directly in your browser.'}
               </p>
             </div>
-            <div className="flex items-center gap-2 text-xs text-[#64748B]">
+            <div className="flex items-center gap-2 text-xs text-[#71717A]">
               <span>Active source:</span>
-              <span className="font-medium text-[#0F172A]">{activeSource}</span>
+              <span className="font-medium text-[#18181B]">{activeSource}</span>
               <span aria-hidden="true">·</span>
               <button
                 type="button"
                 onClick={() => setActiveTab('repo')}
-                className="font-medium text-[#1D4ED8] hover:underline whitespace-nowrap shrink-0"
+                className="font-medium text-[#27272A] hover:underline whitespace-nowrap shrink-0"
               >
                 Inspect Python code
               </button>
@@ -366,8 +366,8 @@ export default function App() {
       </main>
 
       {/* Quiet Footer */}
-      <footer className="mt-10 border-t border-[#E2E8F0] bg-white">
-        <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-4 py-4 text-xs text-[#64748B] sm:px-6 lg:px-8">
+      <footer className="mt-10 border-t border-[#E4E6E9] bg-white">
+        <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-4 py-4 text-xs text-[#71717A] sm:px-6 lg:px-8">
           <span>HairLogic Lab · Conditional age-gated hair length classification</span>
           <div className="flex items-center gap-3">
             <span>PyTorch</span>

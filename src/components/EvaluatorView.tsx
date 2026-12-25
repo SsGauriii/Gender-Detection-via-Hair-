@@ -36,29 +36,29 @@ function AgeWindowBar({ age }: { age: number }) {
 
   return (
     <div className="space-y-1.5">
-      <div className="relative h-6 w-full bg-[#F1F5F9]">
+      <div className="relative h-6 w-full bg-[#F0F1F3]">
         {/* Shaded [20, 30] inclusive override zone */}
         <div
-          className="absolute inset-y-0 border-x border-[#1D4ED8]/60 bg-[#1D4ED8]/12"
+          className="absolute inset-y-0 border-x border-[#27272A]/60 bg-[#526D7A]/10"
           style={{ left: `${minPct}%`, width: `${maxPct - minPct}%` }}
         />
         {/* Active Age Marker */}
         <div
           className={`absolute top-0 bottom-0 w-0.5 transition-all duration-200 ${
-            inside ? 'bg-[#B45309]' : 'bg-[#047857]'
+            inside ? 'bg-[#855A1F]' : 'bg-[#2F6652]'
           }`}
           style={{ left: `${markerPct}%` }}
         />
         <div
           className={`absolute -top-1 h-2 w-2 -translate-x-1/2 rotate-45 ${
-            inside ? 'bg-[#B45309]' : 'bg-[#047857]'
+            inside ? 'bg-[#855A1F]' : 'bg-[#2F6652]'
           }`}
           style={{ left: `${markerPct}%` }}
         />
       </div>
-      <div className="flex items-center justify-between font-mono text-[11px] text-[#64748B] tabular-nums">
+      <div className="flex items-center justify-between font-mono text-[11px] text-[#71717A] tabular-nums">
         <span>0</span>
-        <span className="font-medium text-[#1D4ED8]">Override window: 20 – 30 yrs</span>
+        <span className="font-medium text-[#27272A]">Override window: 20 – 30 yrs</span>
         <span>65+</span>
       </div>
     </div>
@@ -98,10 +98,10 @@ export function EvaluatorView({
         {/* Left Control Column */}
         <aside className="flex flex-col gap-5 lg:col-span-4">
           {/* Upload Surface */}
-          <div className="border border-[#E2E8F0] bg-white p-5">
+          <div className="border border-[#E4E6E9] bg-white p-5">
             <div className="mb-3 flex items-baseline justify-between gap-2">
-              <h2 className="text-sm font-semibold text-[#0F172A]">Portrait Input</h2>
-              <span className="font-mono text-[11px] text-[#64748B]">JPG / PNG / WebP</span>
+              <h2 className="text-sm font-semibold text-[#18181B]">Portrait Input</h2>
+              <span className="font-mono text-[11px] text-[#71717A]">JPG / PNG / WebP</span>
             </div>
 
             <div
@@ -126,15 +126,15 @@ export function EvaluatorView({
               }}
               className={`flex flex-col items-center justify-center border border-dashed px-4 py-6 text-center transition-colors ${
                 isDragging
-                  ? 'border-[#1D4ED8] bg-[#1D4ED8]/5'
-                  : 'border-[#CBD5E1] bg-[#F8FAFC] hover:border-[#64748B]'
+                  ? 'border-[#27272A] bg-[#27272A]/5'
+                  : 'border-[#D4D7DC] bg-[#F6F7F8] hover:border-[#71717A]'
               }`}
             >
-              <Upload className="mb-2 h-5 w-5 text-[#475569]" strokeWidth={1.75} />
-              <p className="text-xs font-medium text-[#0F172A]">
+              <Upload className="mb-2 h-5 w-5 text-[#52525B]" strokeWidth={1.75} />
+              <p className="text-xs font-medium text-[#18181B]">
                 Drop a portrait here, or click to browse
               </p>
-              <p className="mt-1 text-[11px] text-[#64748B]">
+              <p className="mt-1 text-[11px] text-[#71717A]">
                 Frontal portraits yield the clearest hair length crop
               </p>
               <input
@@ -150,13 +150,13 @@ export function EvaluatorView({
             </div>
 
             {/* Overlay Controls */}
-            <div className="mt-4 flex items-center justify-between gap-4 border-t border-[#F1F5F9] pt-3.5 text-xs text-[#334155]">
+            <div className="mt-4 flex items-center justify-between gap-4 border-t border-[#F0F1F3] pt-3.5 text-xs text-[#3F3F46]">
               <label className="flex cursor-pointer items-center gap-2 select-none">
                 <input
                   type="checkbox"
                   checked={showFaceBox}
                   onChange={(e) => setShowFaceBox(e.target.checked)}
-                  className="h-3.5 w-3.5 accent-[#1D4ED8]"
+                  className="h-3.5 w-3.5 accent-[#27272A]"
                 />
                 <span>Face box</span>
               </label>
@@ -165,7 +165,7 @@ export function EvaluatorView({
                   type="checkbox"
                   checked={showHairBox}
                   onChange={(e) => setShowHairBox(e.target.checked)}
-                  className="h-3.5 w-3.5 accent-[#0E7490]"
+                  className="h-3.5 w-3.5 accent-[#526D7A]"
                 />
                 <span>Hair ROI box</span>
               </label>
@@ -173,10 +173,10 @@ export function EvaluatorView({
           </div>
 
           {/* One-Click Sample Portraits */}
-          <div className="border border-[#E2E8F0] bg-white p-5">
+          <div className="border border-[#E4E6E9] bg-white p-5">
             <div className="mb-3 flex items-baseline justify-between gap-2">
-              <h2 className="text-sm font-semibold text-[#0F172A]">Sample Test Cases</h2>
-              <span className="text-[11px] text-[#64748B]">One-click evaluation</span>
+              <h2 className="text-sm font-semibold text-[#18181B]">Sample Test Cases</h2>
+              <span className="text-[11px] text-[#71717A]">One-click evaluation</span>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
@@ -188,13 +188,13 @@ export function EvaluatorView({
                     type="button"
                     disabled={isAnalyzing}
                     onClick={() => onSelectSample(sample)}
-                    className={`group flex flex-col overflow-hidden border text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] disabled:opacity-60 ${
+                    className={`group flex flex-col overflow-hidden border text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#27272A] disabled:opacity-60 ${
                       isSelected
-                        ? 'border-[#1D4ED8] bg-[#EFF6FF]/40'
-                        : 'border-[#E2E8F0] bg-white hover:border-[#94A3B8]'
+                        ? 'border-[#27272A] bg-[#F2F4F5]/40'
+                        : 'border-[#E4E6E9] bg-white hover:border-[#9CA3AF]'
                     }`}
                   >
-                    <div className="aspect-[3/4] w-full overflow-hidden bg-[#E2E8F0]">
+                    <div className="aspect-[3/4] w-full overflow-hidden bg-[#E4E6E9]">
                       <img
                         src={sample.imageUrl}
                         alt={sample.label}
@@ -203,10 +203,10 @@ export function EvaluatorView({
                       />
                     </div>
                     <div className="p-2.5">
-                      <p className="truncate text-xs font-semibold text-[#0F172A]">
+                      <p className="truncate text-xs font-semibold text-[#18181B]">
                         {sample.shortLabel}
                       </p>
-                      <p className="mt-0.5 truncate text-[11px] text-[#64748B]">
+                      <p className="mt-0.5 truncate text-[11px] text-[#71717A]">
                         {sample.expectedCase}
                       </p>
                     </div>
@@ -236,20 +236,20 @@ export function EvaluatorView({
             {errorMessage && (
               <div
                 role="alert"
-                className="flex flex-col gap-3 border border-[#FCA5A5] bg-[#FEF2F2] p-4 text-xs text-[#991B1B]"
+                className="flex flex-col gap-3 border border-[#DFC5C5] bg-[#FAF3F3] p-4 text-xs text-[#7F2E2E]"
               >
                 <div className="flex items-start gap-2">
                   <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                   <div className="space-y-1">
                     <p className="font-semibold">Inference request failed</p>
-                    <p className="leading-relaxed text-[#B91C1C]">{errorMessage}</p>
+                    <p className="leading-relaxed text-[#8F3A3A]">{errorMessage}</p>
                   </div>
                 </div>
                 <div>
                   <button
                     type="button"
                     onClick={onRetryActive}
-                    className="inline-flex items-center gap-1.5 border border-[#FCA5A5] bg-white px-3 py-1.5 font-medium text-[#991B1B] hover:bg-[#FEE2E2]"
+                    className="inline-flex items-center gap-1.5 border border-[#DFC5C5] bg-white px-3 py-1.5 font-medium text-[#7F2E2E] hover:bg-[#F3E5E5]"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     Retry evaluation
@@ -259,67 +259,67 @@ export function EvaluatorView({
             )}
 
             {/* Intermediate Model Heads */}
-            <div className="border border-[#E2E8F0] bg-white p-5">
-              <div className="mb-4 flex items-baseline justify-between gap-2 border-b border-[#F1F5F9] pb-3">
-                <h2 className="text-sm font-semibold text-[#0F172A]">Intermediate Predictions</h2>
-                <span className="text-[11px] text-[#64748B]">Raw model heads</span>
+            <div className="border border-[#E4E6E9] bg-white p-5">
+              <div className="mb-4 flex items-baseline justify-between gap-2 border-b border-[#F0F1F3] pb-3">
+                <h2 className="text-sm font-semibold text-[#18181B]">Intermediate Predictions</h2>
+                <span className="text-[11px] text-[#71717A]">Raw model heads</span>
               </div>
 
               {!activeResult ? (
-                <div className="grid grid-cols-3 divide-x divide-[#F1F5F9] py-4">
+                <div className="grid grid-cols-3 divide-x divide-[#F0F1F3] py-4">
                   <div className="pr-3">
-                    <p className="text-[11px] text-[#64748B]">Detected Age</p>
-                    <p className="mt-1 font-mono text-2xl font-semibold text-[#CBD5E1] tabular-nums">
+                    <p className="text-[11px] text-[#71717A]">Detected Age</p>
+                    <p className="mt-1 font-mono text-2xl font-semibold text-[#D4D7DC] tabular-nums">
                       —
                     </p>
                   </div>
                   <div className="px-3">
-                    <p className="text-[11px] text-[#64748B]">Hair Length</p>
-                    <p className="mt-1 font-mono text-2xl font-semibold text-[#CBD5E1]">—</p>
+                    <p className="text-[11px] text-[#71717A]">Hair Length</p>
+                    <p className="mt-1 font-mono text-2xl font-semibold text-[#D4D7DC]">—</p>
                   </div>
                   <div className="pl-3">
-                    <p className="text-[11px] text-[#64748B]">Actual Gender</p>
-                    <p className="mt-1 font-mono text-2xl font-semibold text-[#CBD5E1]">—</p>
+                    <p className="text-[11px] text-[#71717A]">Actual Gender</p>
+                    <p className="mt-1 font-mono text-2xl font-semibold text-[#D4D7DC]">—</p>
                   </div>
                 </div>
               ) : (
                 <div className="space-y-5">
-                  <div className="grid grid-cols-3 divide-x divide-[#E2E8F0]">
+                  <div className="grid grid-cols-3 divide-x divide-[#E4E6E9]">
                     <div className="pr-3">
-                      <p className="text-[11px] text-[#64748B]">Detected Age</p>
-                      <p className="mt-1 font-mono text-3xl font-semibold tracking-tight text-[#0F172A] tabular-nums">
+                      <p className="text-[11px] text-[#71717A]">Detected Age</p>
+                      <p className="mt-1 font-mono text-3xl font-semibold tracking-tight text-[#18181B] tabular-nums">
                         {activeResult.predictedAge}
-                        <span className="ml-1 text-xs font-normal text-[#64748B]">yrs</span>
+                        <span className="ml-1 text-xs font-normal text-[#71717A]">yrs</span>
                       </p>
-                      <p className="mt-1 font-mono text-[11px] text-[#64748B] tabular-nums">
+                      <p className="mt-1 font-mono text-[11px] text-[#71717A] tabular-nums">
                         {(activeResult.ageConfidence * 100).toFixed(0)}% conf
                       </p>
                     </div>
                     <div className="px-3">
-                      <p className="text-[11px] text-[#64748B]">Hair Length</p>
-                      <p className="mt-1 text-2xl font-semibold tracking-tight text-[#0F172A]">
+                      <p className="text-[11px] text-[#71717A]">Hair Length</p>
+                      <p className="mt-1 text-2xl font-semibold tracking-tight text-[#18181B]">
                         {activeResult.hairLength}
                       </p>
-                      <p className="mt-1 font-mono text-[11px] text-[#64748B] tabular-nums">
+                      <p className="mt-1 font-mono text-[11px] text-[#71717A] tabular-nums">
                         {(activeResult.hairConfidence * 100).toFixed(0)}% conf
                       </p>
                     </div>
                     <div className="pl-3">
-                      <p className="text-[11px] text-[#64748B]">Actual Gender</p>
-                      <p className="mt-1 text-2xl font-semibold tracking-tight text-[#0F172A]">
+                      <p className="text-[11px] text-[#71717A]">Actual Gender</p>
+                      <p className="mt-1 text-2xl font-semibold tracking-tight text-[#18181B]">
                         {activeResult.actualGender}
                       </p>
-                      <p className="mt-1 font-mono text-[11px] text-[#64748B] tabular-nums">
+                      <p className="mt-1 font-mono text-[11px] text-[#71717A] tabular-nums">
                         {(activeResult.genderConfidence * 100).toFixed(0)}% conf
                       </p>
                     </div>
                   </div>
 
                   {/* Inclusive 20-30 Age Range Scale */}
-                  <div className="border-t border-[#F1F5F9] pt-4">
+                  <div className="border-t border-[#F0F1F3] pt-4">
                     <div className="mb-2 flex items-center justify-between text-xs">
-                      <span className="font-medium text-[#334155]">Age Gate Evaluation</span>
-                      <span className="font-mono text-[11px] text-[#64748B] tabular-nums">
+                      <span className="font-medium text-[#3F3F46]">Age Gate Evaluation</span>
+                      <span className="font-mono text-[11px] text-[#71717A] tabular-nums">
                         {activeResult.decision.ageBoundaryNote}
                       </span>
                     </div>
@@ -330,13 +330,13 @@ export function EvaluatorView({
             </div>
 
             {/* Final Logic-Adjusted Output */}
-            <div className="flex-1 border border-[#E2E8F0] bg-white p-5">
-              <div className="mb-4 flex items-baseline justify-between gap-2 border-b border-[#F1F5F9] pb-3">
-                <h2 className="text-sm font-semibold text-[#0F172A]">Final Logic-Adjusted Output</h2>
+            <div className="flex-1 border border-[#E4E6E9] bg-white p-5">
+              <div className="mb-4 flex items-baseline justify-between gap-2 border-b border-[#F0F1F3] pb-3">
+                <h2 className="text-sm font-semibold text-[#18181B]">Final Logic-Adjusted Output</h2>
                 <button
                   type="button"
                   onClick={onOpenRuleSimulator}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#1D4ED8] hover:underline whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#27272A] hover:underline whitespace-nowrap shrink-0"
                 >
                   Open simulator
                   <ArrowRight className="h-3 w-3" />
@@ -344,8 +344,8 @@ export function EvaluatorView({
               </div>
 
               {!activeResult ? (
-                <div className="space-y-2 py-4 text-xs text-[#64748B]">
-                  <p className="font-medium text-[#334155]">Decision rule summary</p>
+                <div className="space-y-2 py-4 text-xs text-[#71717A]">
+                  <p className="font-medium text-[#3F3F46]">Decision rule summary</p>
                   <p className="leading-relaxed">
                     When predicted age is between <span className="font-mono tabular-nums">20</span>{' '}
                     and <span className="font-mono tabular-nums">30</span> inclusive, biological
@@ -357,14 +357,14 @@ export function EvaluatorView({
                 <div className="space-y-4">
                   <div className="flex items-end justify-between gap-4">
                     <div>
-                      <p className="text-xs text-[#64748B]">Final Prediction</p>
-                      <p className="mt-0.5 text-4xl font-bold tracking-tight text-[#0F172A]">
+                      <p className="text-xs text-[#71717A]">Final Prediction</p>
+                      <p className="mt-0.5 text-4xl font-bold tracking-tight text-[#18181B]">
                         {activeResult.decision.finalGender}
                       </p>
                     </div>
                     <div className="text-right">
                       {activeResult.decision.overrideApplied ? (
-                        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B45309]">
+                        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#855A1F]">
                           <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                           <span>
                             {activeResult.decision.genderFlipped
@@ -373,39 +373,39 @@ export function EvaluatorView({
                           </span>
                         </div>
                       ) : (
-                        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#047857]">
+                        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2F6652]">
                           <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                           <span>Actual gender passthrough</span>
                         </div>
                       )}
-                      <p className="mt-0.5 font-mono text-[11px] text-[#64748B]">
+                      <p className="mt-0.5 font-mono text-[11px] text-[#71717A]">
                         {activeResult.decision.ruleId}
                       </p>
                     </div>
                   </div>
 
                   {/* Exact Boolean Expression */}
-                  <div className="border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 font-mono text-xs text-[#1E293B] tabular-nums">
+                  <div className="border border-[#E4E6E9] bg-[#F6F7F8] px-3.5 py-2.5 font-mono text-xs text-[#27272A] tabular-nums">
                     {activeResult.decision.ruleExpression}
                   </div>
 
                   {/* Human-readable explanation */}
-                  <p className="text-xs leading-relaxed text-[#334155]">
+                  <p className="text-xs leading-relaxed text-[#3F3F46]">
                     {activeResult.decision.explanation}
                   </p>
 
                   {/* Actual -> Final compact diff line */}
-                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-[#F1F5F9] pt-3 text-xs text-[#64748B]">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-[#F0F1F3] pt-3 text-xs text-[#71717A]">
                     <span>
                       Biological:{' '}
-                      <strong className="font-medium text-[#0F172A]">
+                      <strong className="font-medium text-[#18181B]">
                         {activeResult.actualGender}
                       </strong>
                     </span>
                     <span aria-hidden="true">→</span>
                     <span>
                       Final:{' '}
-                      <strong className="font-medium text-[#0F172A]">
+                      <strong className="font-medium text-[#18181B]">
                         {activeResult.decision.finalGender}
                       </strong>
                     </span>
@@ -424,11 +424,11 @@ export function EvaluatorView({
       </section>
 
       {/* Session Evaluation Log Table */}
-      <section className="border border-[#E2E8F0] bg-white">
-        <div className="flex items-center justify-between gap-4 border-b border-[#E2E8F0] px-5 py-3.5">
+      <section className="border border-[#E4E6E9] bg-white">
+        <div className="flex items-center justify-between gap-4 border-b border-[#E4E6E9] px-5 py-3.5">
           <div className="flex items-baseline gap-2.5">
-            <h2 className="text-sm font-semibold text-[#0F172A]">Evaluation History</h2>
-            <span className="font-mono text-xs text-[#64748B] tabular-nums">
+            <h2 className="text-sm font-semibold text-[#18181B]">Evaluation History</h2>
+            <span className="font-mono text-xs text-[#71717A] tabular-nums">
               {history.length} {history.length === 1 ? 'run' : 'runs'}
             </span>
           </div>
@@ -436,7 +436,7 @@ export function EvaluatorView({
             <button
               type="button"
               onClick={onClearHistory}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#64748B] hover:text-[#0F172A] whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#71717A] hover:text-[#18181B] whitespace-nowrap shrink-0"
             >
               <Trash2 className="h-3.5 w-3.5" />
               Clear log
@@ -445,7 +445,7 @@ export function EvaluatorView({
         </div>
 
         {history.length === 0 ? (
-          <div className="px-5 py-8 text-center text-xs text-[#64748B]">
+          <div className="px-5 py-8 text-center text-xs text-[#71717A]">
             Completed portrait evaluations appear here so you can compare intermediate head outputs
             across sample and uploaded images.
           </div>
@@ -453,7 +453,7 @@ export function EvaluatorView({
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[11px] font-semibold text-[#475569]">
+                <tr className="border-b border-[#E4E6E9] bg-[#F6F7F8] text-[11px] font-semibold text-[#52525B]">
                   <th className="px-5 py-2.5">Portrait</th>
                   <th className="px-3 py-2.5">Source</th>
                   <th className="px-3 py-2.5 text-right">Age</th>
@@ -464,12 +464,12 @@ export function EvaluatorView({
                   <th className="px-5 py-2.5 text-right">Time</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F1F5F9]">
+              <tbody className="divide-y divide-[#F0F1F3]">
                 {history.map((item) => (
                   <tr
                     key={item.id}
                     onClick={() => onRestoreHistory(item)}
-                    className="cursor-pointer transition-colors hover:bg-[#F8FAFC]"
+                    className="cursor-pointer transition-colors hover:bg-[#F6F7F8]"
                   >
                     <td className="px-5 py-2.5">
                       <div className="flex items-center gap-2.5">
@@ -477,25 +477,25 @@ export function EvaluatorView({
                           src={item.thumbnailUrl}
                           alt={item.label}
                           referrerPolicy="no-referrer"
-                          className="h-8 w-8 shrink-0 border border-[#E2E8F0] object-cover object-top"
+                          className="h-8 w-8 shrink-0 border border-[#E4E6E9] object-cover object-top"
                         />
-                        <span className="max-w-[180px] truncate font-medium text-[#0F172A]">
+                        <span className="max-w-[180px] truncate font-medium text-[#18181B]">
                           {item.label}
                         </span>
                       </div>
                     </td>
-                    <td className="px-3 py-2.5 text-[#64748B]">{item.source}</td>
-                    <td className="px-3 py-2.5 text-right font-mono font-medium text-[#0F172A] tabular-nums">
+                    <td className="px-3 py-2.5 text-[#71717A]">{item.source}</td>
+                    <td className="px-3 py-2.5 text-right font-mono font-medium text-[#18181B] tabular-nums">
                       {item.result.predictedAge}
                     </td>
-                    <td className="px-3 py-2.5 text-[#334155]">{item.result.hairLength}</td>
-                    <td className="px-3 py-2.5 text-[#334155]">{item.result.actualGender}</td>
+                    <td className="px-3 py-2.5 text-[#3F3F46]">{item.result.hairLength}</td>
+                    <td className="px-3 py-2.5 text-[#3F3F46]">{item.result.actualGender}</td>
                     <td className="px-3 py-2.5">
                       <span
                         className={
                           item.result.decision.overrideApplied
-                            ? 'font-medium text-[#B45309]'
-                            : 'font-medium text-[#047857]'
+                            ? 'font-medium text-[#855A1F]'
+                            : 'font-medium text-[#2F6652]'
                         }
                       >
                         {item.result.decision.overrideApplied
@@ -505,10 +505,10 @@ export function EvaluatorView({
                           : 'Passthrough'}
                       </span>
                     </td>
-                    <td className="px-3 py-2.5 font-semibold text-[#0F172A]">
+                    <td className="px-3 py-2.5 font-semibold text-[#18181B]">
                       {item.result.decision.finalGender}
                     </td>
-                    <td className="px-5 py-2.5 text-right font-mono text-[11px] text-[#64748B] tabular-nums">
+                    <td className="px-5 py-2.5 text-right font-mono text-[11px] text-[#71717A] tabular-nums">
                       {item.timestamp}
                     </td>
                   </tr>

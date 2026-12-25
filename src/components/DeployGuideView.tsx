@@ -14,7 +14,7 @@ const DEPLOY_STEPS: DeployStep[] = [
     title: 'Extract bundle & create a Python virtual environment',
     description:
       'Download the ZIP archive from the top bar, unzip it into your project folder, and install the pinned cloud dependencies.',
-    command: `unzip hairlogic-lab-streamlit.zip -d long-hair-identification
+    command: `unzip long-hair-identification-python.zip -d long-hair-identification
 cd long-hair-identification
 python3 -m venv .venv
 source .venv/bin/activate   # Windows: .venv\\Scripts\\activate
@@ -76,7 +76,7 @@ function CommandBlock({ command }: { command: string }) {
   };
 
   return (
-    <div className="relative bg-[#0F172A] px-4 py-3.5 pr-20 font-mono text-xs leading-relaxed text-[#F1F5F9]">
+    <div className="relative bg-[#18181B] px-4 py-3.5 pr-20 font-mono text-xs leading-relaxed text-[#F0F1F3]">
       <pre className="overflow-x-auto whitespace-pre">{command}</pre>
       <button
         type="button"
@@ -102,18 +102,18 @@ function CommandBlock({ command }: { command: string }) {
 export function DeployGuideView() {
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#E2E8F0] pb-4">
-        <h2 className="text-lg font-semibold text-[#0F172A]">
+      <div className="border-b border-[#E4E6E9] pb-4">
+        <h2 className="text-lg font-semibold text-[#18181B]">
           GitHub &amp; Streamlit Community Cloud Deployment
         </h2>
-        <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#64748B]">
+        <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#71717A]">
           Follow these terminal steps to push the complete PyTorch + Streamlit codebase to GitHub
           and publish a live public URL with zero server configuration.
         </p>
       </div>
 
       {/* Numbered Steps */}
-      <div className="divide-y divide-[#E2E8F0] border border-[#E2E8F0] bg-white">
+      <div className="divide-y divide-[#E4E6E9] border border-[#E4E6E9] bg-white">
         {DEPLOY_STEPS.map((step) => (
           <div
             key={step.number}
@@ -121,12 +121,12 @@ export function DeployGuideView() {
           >
             <div className="lg:col-span-5">
               <div className="flex items-baseline gap-2.5">
-                <span className="font-mono text-xs font-semibold text-[#1D4ED8] tabular-nums">
+                <span className="font-mono text-xs font-semibold text-[#27272A] tabular-nums">
                   {step.number}.
                 </span>
-                <h3 className="text-sm font-semibold text-[#0F172A]">{step.title}</h3>
+                <h3 className="text-sm font-semibold text-[#18181B]">{step.title}</h3>
               </div>
-              <p className="mt-1.5 pl-6 text-xs leading-relaxed text-[#64748B]">
+              <p className="mt-1.5 pl-6 text-xs leading-relaxed text-[#71717A]">
                 {step.description}
               </p>
             </div>
@@ -139,9 +139,9 @@ export function DeployGuideView() {
 
       {/* Cloud Hosting Target Notes */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <section className="border border-[#E2E8F0] bg-white p-5">
-          <h3 className="text-sm font-semibold text-[#0F172A]">Streamlit Community Cloud</h3>
-          <ol className="mt-3 list-decimal space-y-2 pl-4 text-xs leading-relaxed text-[#334155]">
+        <section className="border border-[#E4E6E9] bg-white p-5">
+          <h3 className="text-sm font-semibold text-[#18181B]">Streamlit Community Cloud</h3>
+          <ol className="mt-3 list-decimal space-y-2 pl-4 text-xs leading-relaxed text-[#3F3F46]">
             <li>Sign in at share.streamlit.io using your GitHub account.</li>
             <li>
               Click <strong>New app</strong>, choose repository{' '}
@@ -160,9 +160,9 @@ export function DeployGuideView() {
           </ol>
         </section>
 
-        <section className="border border-[#E2E8F0] bg-white p-5">
-          <h3 className="text-sm font-semibold text-[#0F172A]">Hugging Face Spaces</h3>
-          <ol className="mt-3 list-decimal space-y-2 pl-4 text-xs leading-relaxed text-[#334155]">
+        <section className="border border-[#E4E6E9] bg-white p-5">
+          <h3 className="text-sm font-semibold text-[#18181B]">Hugging Face Spaces</h3>
+          <ol className="mt-3 list-decimal space-y-2 pl-4 text-xs leading-relaxed text-[#3F3F46]">
             <li>
               Create a new Space on huggingface.co/spaces and pick <strong>Streamlit</strong> as the
               SDK.

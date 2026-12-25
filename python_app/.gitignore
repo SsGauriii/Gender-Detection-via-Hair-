@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.DS_Store
+.env
+data/
+*.h5
+checkpoints/*.history.json
+# Uncomment below if using Git LFS or external hosting for large weights:
+# checkpoints/*.pth

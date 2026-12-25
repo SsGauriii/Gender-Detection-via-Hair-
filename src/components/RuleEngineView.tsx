@@ -85,10 +85,10 @@ export function RuleEngineView() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Controls Column */}
-        <section className="space-y-5 border border-[#E2E8F0] bg-white p-6 lg:col-span-5">
-          <div className="border-b border-[#F1F5F9] pb-3">
-            <h2 className="text-base font-semibold text-[#0F172A]">Interactive Boundary Simulator</h2>
-            <p className="mt-1 text-xs text-[#64748B]">
+        <section className="space-y-5 border border-[#E4E6E9] bg-white p-6 lg:col-span-5">
+          <div className="border-b border-[#F0F1F3] pb-3">
+            <h2 className="text-base font-semibold text-[#18181B]">Interactive Boundary Simulator</h2>
+            <p className="mt-1 text-xs text-[#71717A]">
               Adjust intermediate CNN head outputs to verify exact boundary behavior around ages 20
               and 30.
             </p>
@@ -97,11 +97,11 @@ export function RuleEngineView() {
           {/* Age Slider */}
           <div className="space-y-2.5">
             <div className="flex items-baseline justify-between">
-              <label htmlFor="sim-age" className="text-xs font-semibold text-[#0F172A]">
+              <label htmlFor="sim-age" className="text-xs font-semibold text-[#18181B]">
                 Predicted Age
               </label>
-              <span className="font-mono text-2xl font-semibold text-[#0F172A] tabular-nums">
-                {age} <span className="text-xs font-normal text-[#64748B]">yrs</span>
+              <span className="font-mono text-2xl font-semibold text-[#18181B] tabular-nums">
+                {age} <span className="text-xs font-normal text-[#71717A]">yrs</span>
               </span>
             </div>
             <input
@@ -111,19 +111,19 @@ export function RuleEngineView() {
               max={75}
               value={age}
               onChange={(e) => setAge(Number(e.target.value))}
-              className="w-full accent-[#1D4ED8]"
+              className="w-full accent-[#27272A]"
             />
-            <div className="flex justify-between font-mono text-[11px] text-[#64748B] tabular-nums">
+            <div className="flex justify-between font-mono text-[11px] text-[#71717A] tabular-nums">
               <span>5</span>
-              <span className="text-[#1D4ED8]">20</span>
-              <span className="text-[#1D4ED8]">30</span>
+              <span className="text-[#27272A]">20</span>
+              <span className="text-[#27272A]">30</span>
               <span>75</span>
             </div>
           </div>
 
           {/* Quick Edge Case Buttons */}
           <div className="space-y-2">
-            <p className="text-xs font-medium text-[#475569]">Boundary edge presets</p>
+            <p className="text-xs font-medium text-[#52525B]">Boundary edge presets</p>
             <div className="flex flex-wrap gap-1.5">
               {BOUNDARY_PRESETS.map((preset) => {
                 const active =
@@ -141,8 +141,8 @@ export function RuleEngineView() {
                     }}
                     className={`border px-2.5 py-1.5 font-mono text-[11px] font-medium tabular-nums transition-colors whitespace-nowrap shrink-0 ${
                       active
-                        ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white'
-                        : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#334155] hover:border-[#94A3B8]'
+                        ? 'border-[#27272A] bg-[#27272A] text-white'
+                        : 'border-[#E4E6E9] bg-[#F6F7F8] text-[#3F3F46] hover:border-[#9CA3AF]'
                     }`}
                   >
                     {preset.label}
@@ -154,8 +154,8 @@ export function RuleEngineView() {
 
           {/* Hair Length Segmented Toggle */}
           <div className="space-y-2">
-            <p className="text-xs font-semibold text-[#0F172A]">Detected Hair Length</p>
-            <div className="grid grid-cols-2 gap-1 bg-[#F1F5F9] p-1">
+            <p className="text-xs font-semibold text-[#18181B]">Detected Hair Length</p>
+            <div className="grid grid-cols-2 gap-1 bg-[#F0F1F3] p-1">
               {(['Long', 'Short'] as HairLength[]).map((opt) => (
                 <button
                   key={opt}
@@ -163,8 +163,8 @@ export function RuleEngineView() {
                   onClick={() => setHairLength(opt)}
                   className={`px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
                     hairLength === opt
-                      ? 'bg-white text-[#0F172A] shadow-sm'
-                      : 'text-[#64748B] hover:text-[#0F172A]'
+                      ? 'bg-white text-[#18181B] shadow-sm'
+                      : 'text-[#71717A] hover:text-[#18181B]'
                   }`}
                 >
                   {opt} Hair
@@ -175,8 +175,8 @@ export function RuleEngineView() {
 
           {/* Biological Gender Segmented Toggle */}
           <div className="space-y-2">
-            <p className="text-xs font-semibold text-[#0F172A]">Actual Biological Gender</p>
-            <div className="grid grid-cols-2 gap-1 bg-[#F1F5F9] p-1">
+            <p className="text-xs font-semibold text-[#18181B]">Actual Biological Gender</p>
+            <div className="grid grid-cols-2 gap-1 bg-[#F0F1F3] p-1">
               {(['Male', 'Female'] as GenderLabel[]).map((opt) => (
                 <button
                   key={opt}
@@ -184,8 +184,8 @@ export function RuleEngineView() {
                   onClick={() => setActualGender(opt)}
                   className={`px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
                     actualGender === opt
-                      ? 'bg-white text-[#0F172A] shadow-sm'
-                      : 'text-[#64748B] hover:text-[#0F172A]'
+                      ? 'bg-white text-[#18181B] shadow-sm'
+                      : 'text-[#71717A] hover:text-[#18181B]'
                   }`}
                 >
                   {opt}
@@ -195,12 +195,12 @@ export function RuleEngineView() {
           </div>
 
           {/* Live Computed Output */}
-          <div className="border-t border-[#E2E8F0] pt-4">
+          <div className="border-t border-[#E4E6E9] pt-4">
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-xs text-[#64748B]">Simulated Final Output</span>
+              <span className="text-xs text-[#71717A]">Simulated Final Output</span>
               <span
                 className={`text-xs font-semibold ${
-                  decision.overrideApplied ? 'text-[#B45309]' : 'text-[#047857]'
+                  decision.overrideApplied ? 'text-[#855A1F]' : 'text-[#2F6652]'
                 }`}
               >
                 {decision.overrideApplied
@@ -210,21 +210,21 @@ export function RuleEngineView() {
                   : 'Passthrough'}
               </span>
             </div>
-            <p className="mt-1 text-3xl font-bold tracking-tight text-[#0F172A]">
+            <p className="mt-1 text-3xl font-bold tracking-tight text-[#18181B]">
               {decision.finalGender}
             </p>
-            <p className="mt-2 font-mono text-[11px] text-[#334155] tabular-nums">
+            <p className="mt-2 font-mono text-[11px] text-[#3F3F46] tabular-nums">
               {decision.ruleExpression}
             </p>
-            <p className="mt-2 text-xs leading-relaxed text-[#64748B]">{decision.explanation}</p>
+            <p className="mt-2 text-xs leading-relaxed text-[#71717A]">{decision.explanation}</p>
           </div>
         </section>
 
         {/* Live Decision Tree SVG */}
-        <section className="flex flex-col border border-[#E2E8F0] bg-white p-6 lg:col-span-7">
-          <div className="mb-4 border-b border-[#F1F5F9] pb-3">
-            <h2 className="text-base font-semibold text-[#0F172A]">Execution Flow Diagram</h2>
-            <p className="mt-1 text-xs text-[#64748B]">
+        <section className="flex flex-col border border-[#E4E6E9] bg-white p-6 lg:col-span-7">
+          <div className="mb-4 border-b border-[#F0F1F3] pb-3">
+            <h2 className="text-base font-semibold text-[#18181B]">Execution Flow Diagram</h2>
+            <p className="mt-1 text-xs text-[#71717A]">
               The active branch highlights in real time matching the inputs on the left.
             </p>
           </div>
@@ -232,19 +232,19 @@ export function RuleEngineView() {
           <div className="flex flex-1 items-center justify-center py-2">
             <svg viewBox="0 0 640 340" className="w-full max-w-[640px]" role="img" aria-label="Conditional decision flow diagram">
               {/* Connectors */}
-              <path d="M 320 56 L 320 96" stroke="#1D4ED8" strokeWidth="2.5" fill="none" />
+              <path d="M 320 56 L 320 96" stroke="#27272A" strokeWidth="2.5" fill="none" />
 
               {/* Age gate -> Override branch (left) */}
               <path
                 d="M 240 132 L 175 132 L 175 186"
-                stroke={inRange ? '#B45309' : '#CBD5E1'}
+                stroke={inRange ? '#855A1F' : '#D4D7DC'}
                 strokeWidth={inRange ? '3' : '1.5'}
                 fill="none"
               />
               {/* Age gate -> Passthrough branch (right) */}
               <path
                 d="M 400 132 L 490 132 L 490 186"
-                stroke={passthroughActive ? '#047857' : '#CBD5E1'}
+                stroke={passthroughActive ? '#2F6652' : '#D4D7DC'}
                 strokeWidth={passthroughActive ? '3' : '1.5'}
                 fill="none"
               />
@@ -252,19 +252,19 @@ export function RuleEngineView() {
               {/* Hair gate -> Long / Short */}
               <path
                 d="M 125 234 L 95 234 L 95 272"
-                stroke={hairLongActive ? '#B45309' : '#CBD5E1'}
+                stroke={hairLongActive ? '#855A1F' : '#D4D7DC'}
                 strokeWidth={hairLongActive ? '3' : '1.5'}
                 fill="none"
               />
               <path
                 d="M 225 234 L 265 234 L 265 272"
-                stroke={hairShortActive ? '#B45309' : '#CBD5E1'}
+                stroke={hairShortActive ? '#855A1F' : '#D4D7DC'}
                 strokeWidth={hairShortActive ? '3' : '1.5'}
                 fill="none"
               />
 
               {/* Node 1: CNN Output */}
-              <rect x="190" y="10" width="260" height="46" fill="#0F172A" />
+              <rect x="190" y="10" width="260" height="46" fill="#18181B" />
               <text x="320" y="30" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="600">
                 Multi-Task CNN Predictions
               </text>
@@ -272,7 +272,7 @@ export function RuleEngineView() {
                 x="320"
                 y="46"
                 textAnchor="middle"
-                fill="#CBD5E1"
+                fill="#D4D7DC"
                 fontSize="11"
                 fontFamily="IBM Plex Mono, monospace"
               >
@@ -285,18 +285,18 @@ export function RuleEngineView() {
                 y="96"
                 width="180"
                 height="52"
-                fill="#EFF6FF"
-                stroke="#1D4ED8"
+                fill="#F2F4F5"
+                stroke="#27272A"
                 strokeWidth="2"
               />
-              <text x="320" y="119" textAnchor="middle" fill="#0F172A" fontSize="12" fontWeight="600">
+              <text x="320" y="119" textAnchor="middle" fill="#18181B" fontSize="12" fontWeight="600">
                 20 ≤ age ≤ 30 ?
               </text>
               <text
                 x="320"
                 y="136"
                 textAnchor="middle"
-                fill="#1D4ED8"
+                fill="#27272A"
                 fontSize="11"
                 fontFamily="IBM Plex Mono, monospace"
               >
@@ -308,7 +308,7 @@ export function RuleEngineView() {
                 x="198"
                 y="124"
                 textAnchor="middle"
-                fill={inRange ? '#B45309' : '#64748B'}
+                fill={inRange ? '#855A1F' : '#71717A'}
                 fontSize="10"
                 fontWeight="600"
               >
@@ -318,7 +318,7 @@ export function RuleEngineView() {
                 x="445"
                 y="124"
                 textAnchor="middle"
-                fill={passthroughActive ? '#047857' : '#64748B'}
+                fill={passthroughActive ? '#2F6652' : '#71717A'}
                 fontSize="10"
                 fontWeight="600"
               >
@@ -331,15 +331,15 @@ export function RuleEngineView() {
                 y="186"
                 width="150"
                 height="48"
-                fill={inRange ? '#FFFBEB' : '#F8FAFC'}
-                stroke={inRange ? '#B45309' : '#CBD5E1'}
+                fill={inRange ? '#FAF7F2' : '#F6F7F8'}
+                stroke={inRange ? '#855A1F' : '#D4D7DC'}
                 strokeWidth={inRange ? '2' : '1.25'}
               />
               <text
                 x="175"
                 y="207"
                 textAnchor="middle"
-                fill={inRange ? '#0F172A' : '#64748B'}
+                fill={inRange ? '#18181B' : '#71717A'}
                 fontSize="12"
                 fontWeight="600"
               >
@@ -349,7 +349,7 @@ export function RuleEngineView() {
                 x="175"
                 y="223"
                 textAnchor="middle"
-                fill={inRange ? '#B45309' : '#94A3B8'}
+                fill={inRange ? '#855A1F' : '#9CA3AF'}
                 fontSize="10"
                 fontFamily="IBM Plex Mono, monospace"
               >
@@ -362,15 +362,15 @@ export function RuleEngineView() {
                 y="186"
                 width="180"
                 height="62"
-                fill={passthroughActive ? '#ECFDF5' : '#F8FAFC'}
-                stroke={passthroughActive ? '#047857' : '#CBD5E1'}
+                fill={passthroughActive ? '#F2F7F4' : '#F6F7F8'}
+                stroke={passthroughActive ? '#2F6652' : '#D4D7DC'}
                 strokeWidth={passthroughActive ? '2.5' : '1.25'}
               />
               <text
                 x="490"
                 y="207"
                 textAnchor="middle"
-                fill={passthroughActive ? '#047857' : '#64748B'}
+                fill={passthroughActive ? '#2F6652' : '#71717A'}
                 fontSize="11"
                 fontWeight="600"
               >
@@ -380,7 +380,7 @@ export function RuleEngineView() {
                 x="490"
                 y="227"
                 textAnchor="middle"
-                fill={passthroughActive ? '#0F172A' : '#64748B'}
+                fill={passthroughActive ? '#18181B' : '#71717A'}
                 fontSize="14"
                 fontWeight="700"
               >
@@ -390,7 +390,7 @@ export function RuleEngineView() {
                 x="490"
                 y="241"
                 textAnchor="middle"
-                fill={passthroughActive ? '#047857' : '#94A3B8'}
+                fill={passthroughActive ? '#2F6652' : '#9CA3AF'}
                 fontSize="10"
                 fontFamily="IBM Plex Mono, monospace"
               >
@@ -403,15 +403,15 @@ export function RuleEngineView() {
                 y="272"
                 width="150"
                 height="56"
-                fill={hairLongActive ? '#FFFBEB' : '#F8FAFC'}
-                stroke={hairLongActive ? '#B45309' : '#CBD5E1'}
+                fill={hairLongActive ? '#FAF7F2' : '#F6F7F8'}
+                stroke={hairLongActive ? '#855A1F' : '#D4D7DC'}
                 strokeWidth={hairLongActive ? '2.5' : '1.25'}
               />
               <text
                 x="95"
                 y="293"
                 textAnchor="middle"
-                fill={hairLongActive ? '#B45309' : '#64748B'}
+                fill={hairLongActive ? '#855A1F' : '#71717A'}
                 fontSize="11"
                 fontWeight="600"
               >
@@ -421,7 +421,7 @@ export function RuleEngineView() {
                 x="95"
                 y="314"
                 textAnchor="middle"
-                fill={hairLongActive ? '#0F172A' : '#64748B'}
+                fill={hairLongActive ? '#18181B' : '#71717A'}
                 fontSize="14"
                 fontWeight="700"
               >
@@ -434,15 +434,15 @@ export function RuleEngineView() {
                 y="272"
                 width="150"
                 height="56"
-                fill={hairShortActive ? '#FFFBEB' : '#F8FAFC'}
-                stroke={hairShortActive ? '#B45309' : '#CBD5E1'}
+                fill={hairShortActive ? '#FAF7F2' : '#F6F7F8'}
+                stroke={hairShortActive ? '#855A1F' : '#D4D7DC'}
                 strokeWidth={hairShortActive ? '2.5' : '1.25'}
               />
               <text
                 x="265"
                 y="293"
                 textAnchor="middle"
-                fill={hairShortActive ? '#B45309' : '#64748B'}
+                fill={hairShortActive ? '#855A1F' : '#71717A'}
                 fontSize="11"
                 fontWeight="600"
               >
@@ -452,7 +452,7 @@ export function RuleEngineView() {
                 x="265"
                 y="314"
                 textAnchor="middle"
-                fill={hairShortActive ? '#0F172A' : '#64748B'}
+                fill={hairShortActive ? '#18181B' : '#71717A'}
                 fontSize="14"
                 fontWeight="700"
               >
@@ -464,10 +464,10 @@ export function RuleEngineView() {
       </div>
 
       {/* Complete Truth Table Matrix */}
-      <section className="border border-[#E2E8F0] bg-white">
-        <div className="border-b border-[#E2E8F0] px-5 py-3.5">
-          <h2 className="text-sm font-semibold text-[#0F172A]">Complete Decision Truth Table</h2>
-          <p className="mt-0.5 text-xs text-[#64748B]">
+      <section className="border border-[#E4E6E9] bg-white">
+        <div className="border-b border-[#E4E6E9] px-5 py-3.5">
+          <h2 className="text-sm font-semibold text-[#18181B]">Complete Decision Truth Table</h2>
+          <p className="mt-0.5 text-xs text-[#71717A]">
             Exhaustive coverage of all conditional rule branches. The highlighted row matches the
             simulator above.
           </p>
@@ -475,7 +475,7 @@ export function RuleEngineView() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[680px] border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[11px] font-semibold text-[#475569]">
+              <tr className="border-b border-[#E4E6E9] bg-[#F6F7F8] text-[11px] font-semibold text-[#52525B]">
                 <th className="px-5 py-2.5">Age Condition</th>
                 <th className="px-3 py-2.5">Hair Length</th>
                 <th className="px-3 py-2.5">Biological Gender</th>
@@ -483,22 +483,22 @@ export function RuleEngineView() {
                 <th className="px-5 py-2.5">Final Output</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F1F5F9]">
+            <tbody className="divide-y divide-[#F0F1F3]">
               {TRUTH_TABLE.map((row) => {
                 const isActive = row.matches(age, hairLength, actualGender);
                 return (
                   <tr
                     key={`${row.ageRange}-${row.hair}-${row.actual}`}
-                    className={isActive ? 'bg-[#EFF6FF]/70 font-medium text-[#0F172A]' : 'text-[#334155]'}
+                    className={isActive ? 'bg-[#F2F4F5]/70 font-medium text-[#18181B]' : 'text-[#3F3F46]'}
                   >
                     <td className="px-5 py-2.5 font-mono text-[11px] tabular-nums">{row.ageRange}</td>
                     <td className="px-3 py-2.5">{row.hair}</td>
                     <td className="px-3 py-2.5">{row.actual}</td>
                     <td className="px-3 py-2.5">{row.action}</td>
-                    <td className="px-5 py-2.5 font-semibold text-[#0F172A]">
+                    <td className="px-5 py-2.5 font-semibold text-[#18181B]">
                       {row.output}
                       {isActive && (
-                        <span className="ml-2 font-mono text-[10px] font-semibold text-[#1D4ED8]">
+                        <span className="ml-2 font-mono text-[10px] font-semibold text-[#27272A]">
                           ACTIVE
                         </span>
                       )}

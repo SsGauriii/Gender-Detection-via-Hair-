@@ -49,7 +49,7 @@ function HairCropPreview({
       const dx = (targetSize - drawW) / 2;
       const dy = (targetSize - drawH) / 2;
 
-      ctx.fillStyle = '#E2E8F0';
+      ctx.fillStyle = '#E4E6E9';
       ctx.fillRect(0, 0, targetSize, targetSize);
       ctx.drawImage(img, sx, sy, sw, sh, dx, dy, drawW, drawH);
     };
@@ -61,7 +61,7 @@ function HairCropPreview({
       ref={canvasRef}
       width={112}
       height={112}
-      className="h-16 w-16 shrink-0 border border-[#CBD5E1] bg-[#E2E8F0] object-cover"
+      className="h-16 w-16 shrink-0 border border-[#D4D7DC] bg-[#E4E6E9] object-cover"
       aria-label="Cropped hair-inclusive region sent to neural network"
     />
   );
@@ -83,10 +83,10 @@ export function PortraitCanvas({
 
   if (!imageUrl) {
     return (
-      <div className="flex aspect-[3/4] max-h-[520px] w-full flex-col items-center justify-center border border-dashed border-[#CBD5E1] bg-[#F1F5F9]/60 p-8 text-center">
-        <ScanFace className="mb-3 h-8 w-8 text-[#64748B]" strokeWidth={1.5} />
-        <p className="text-sm font-medium text-[#0F172A]">No portrait loaded</p>
-        <p className="mt-1 max-w-xs text-xs leading-relaxed text-[#64748B]">
+      <div className="flex aspect-[3/4] max-h-[520px] w-full flex-col items-center justify-center border border-dashed border-[#D4D7DC] bg-[#F0F1F3]/60 p-8 text-center">
+        <ScanFace className="mb-3 h-8 w-8 text-[#71717A]" strokeWidth={1.5} />
+        <p className="text-sm font-medium text-[#18181B]">No portrait loaded</p>
+        <p className="mt-1 max-w-xs text-xs leading-relaxed text-[#71717A]">
           Upload a JPG, PNG, or WebP portrait, or pick one of the four sample cases on the left to
           run detection and rule evaluation.
         </p>
@@ -102,7 +102,7 @@ export function PortraitCanvas({
 
   return (
     <div className="space-y-3">
-      <div className="relative overflow-hidden border border-[#CBD5E1] bg-[#E2E8F0]">
+      <div className="relative overflow-hidden border border-[#D4D7DC] bg-[#E4E6E9]">
         <div className="relative aspect-[3/4] max-h-[520px] w-full">
           {!imgFailed ? (
             <img
@@ -115,9 +115,9 @@ export function PortraitCanvas({
               }`}
             />
           ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center bg-[#F1F5F9] p-6 text-center">
-              <ScanFace className="mb-2 h-8 w-8 text-[#64748B]" strokeWidth={1.5} />
-              <p className="text-xs font-medium text-[#334155]">Portrait preview unavailable</p>
+            <div className="flex h-full w-full flex-col items-center justify-center bg-[#F0F1F3] p-6 text-center">
+              <ScanFace className="mb-2 h-8 w-8 text-[#71717A]" strokeWidth={1.5} />
+              <p className="text-xs font-medium text-[#3F3F46]">Portrait preview unavailable</p>
             </div>
           )}
 
@@ -137,8 +137,8 @@ export function PortraitCanvas({
                     y={hairBox.ymin}
                     width={hairBox.xmax - hairBox.xmin}
                     height={hairBox.ymax - hairBox.ymin}
-                    fill="rgba(14, 116, 144, 0.06)"
-                    stroke="#0E7490"
+                    fill="rgba(82, 109, 122, 0.05)"
+                    stroke="#526D7A"
                     strokeWidth="3"
                     strokeDasharray="10 6"
                   />
@@ -153,33 +153,33 @@ export function PortraitCanvas({
                     y={faceBox.ymin}
                     width={faceBox.xmax - faceBox.xmin}
                     height={faceBox.ymax - faceBox.ymin}
-                    fill="rgba(29, 78, 216, 0.05)"
-                    stroke="#1D4ED8"
+                    fill="rgba(39, 39, 42, 0.04)"
+                    stroke="#27272A"
                     strokeWidth="3.5"
                   />
                   {/* Calibration corner ticks */}
                   <path
                     d={`M ${faceBox.xmin} ${faceBox.ymin + 36} L ${faceBox.xmin} ${faceBox.ymin} L ${faceBox.xmin + 36} ${faceBox.ymin}`}
                     fill="none"
-                    stroke="#1D4ED8"
+                    stroke="#27272A"
                     strokeWidth="7"
                   />
                   <path
                     d={`M ${faceBox.xmax - 36} ${faceBox.ymin} L ${faceBox.xmax} ${faceBox.ymin} L ${faceBox.xmax} ${faceBox.ymin + 36}`}
                     fill="none"
-                    stroke="#1D4ED8"
+                    stroke="#27272A"
                     strokeWidth="7"
                   />
                   <path
                     d={`M ${faceBox.xmin} ${faceBox.ymax - 36} L ${faceBox.xmin} ${faceBox.ymax} L ${faceBox.xmin + 36} ${faceBox.ymax}`}
                     fill="none"
-                    stroke="#1D4ED8"
+                    stroke="#27272A"
                     strokeWidth="7"
                   />
                   <path
                     d={`M ${faceBox.xmax - 36} ${faceBox.ymax} L ${faceBox.xmax} ${faceBox.ymax} L ${faceBox.xmax} ${faceBox.ymax - 36}`}
                     fill="none"
-                    stroke="#1D4ED8"
+                    stroke="#27272A"
                     strokeWidth="7"
                   />
                 </g>
@@ -190,7 +190,7 @@ export function PortraitCanvas({
           {/* Crisp HTML Overlay Label matching face box top edge */}
           {result && !isAnalyzing && showFaceBox && faceBox && (
             <div
-              className="pointer-events-none absolute bg-[#1D4ED8] px-2 py-0.5 font-mono text-[11px] font-medium tracking-tight text-white tabular-nums"
+              className="pointer-events-none absolute bg-[#27272A] px-2 py-0.5 font-mono text-[11px] font-medium tracking-tight text-white tabular-nums"
               style={{
                 left: `${Math.max(2, Math.min(72, faceBox.xmin / 10))}%`,
                 top: `${Math.max(2, faceBox.ymin / 10 - 5.2)}%`,
@@ -201,7 +201,7 @@ export function PortraitCanvas({
           )}
 
           {/* Bottom Scrim Metadata */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F172A]/80 via-[#0F172A]/35 to-transparent px-3.5 pb-2.5 pt-8">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#18181B]/80 via-[#18181B]/35 to-transparent px-3.5 pb-2.5 pt-8">
             <div className="flex items-center justify-between gap-2 text-xs text-white">
               <span className="truncate font-medium">{imageLabel}</span>
               <span className="shrink-0 font-mono text-[11px] text-white/90 tabular-nums">
@@ -218,8 +218,8 @@ export function PortraitCanvas({
 
           {/* Subtle Analyzing Sweep */}
           {isAnalyzing && (
-            <div className="absolute inset-0 flex items-center justify-center bg-[#0F172A]/20">
-              <div className="border border-white/40 bg-[#0F172A]/85 px-4 py-2 text-xs font-medium text-white">
+            <div className="absolute inset-0 flex items-center justify-center bg-[#18181B]/20">
+              <div className="border border-white/40 bg-[#18181B]/85 px-4 py-2 text-xs font-medium text-white">
                 Running face detection and multi-task inference...
               </div>
             </div>
@@ -229,30 +229,30 @@ export function PortraitCanvas({
 
       {/* Model Input Crop Preview Strip */}
       {result && !isAnalyzing && (
-        <div className="flex items-center gap-3.5 border border-[#E2E8F0] bg-white p-3">
+        <div className="flex items-center gap-3.5 border border-[#E4E6E9] bg-white p-3">
           <HairCropPreview imageUrl={imageUrl} box={hairBox ?? faceBox} />
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
-              <span className="font-semibold text-[#0F172A]">224 × 224 CNN Input Crop</span>
-              <span aria-hidden="true" className="text-[#CBD5E1]">
+              <span className="font-semibold text-[#18181B]">224 × 224 CNN Input Crop</span>
+              <span aria-hidden="true" className="text-[#D4D7DC]">
                 ·
               </span>
-              <span className="font-mono text-[11px] text-[#475569] tabular-nums">
+              <span className="font-mono text-[11px] text-[#52525B] tabular-nums">
                 {result.faceDetected ? 'Asymmetric hair-inclusive ROI' : 'Full frame fallback'}
               </span>
             </div>
-            <p className="text-xs leading-relaxed text-[#64748B]">
+            <p className="text-xs leading-relaxed text-[#71717A]">
               {result.hairDescription}. Asymmetric bottom padding preserves hair extending below
               the jawline and shoulders before entering the MobileNetV2 / ResNet50 backbone.
             </p>
             {faceBox && (
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 font-mono text-[11px] text-[#64748B] tabular-nums">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 font-mono text-[11px] text-[#71717A] tabular-nums">
                 <span>
                   Face box: [{faceBox.xmin}, {faceBox.ymin}, {faceBox.xmax}, {faceBox.ymax}]
                 </span>
                 {hairBox && (
                   <>
-                    <span aria-hidden="true" className="text-[#CBD5E1]">
+                    <span aria-hidden="true" className="text-[#D4D7DC]">
                       /
                     </span>
                     <span>
