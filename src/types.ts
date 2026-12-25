@@ -57,6 +57,14 @@ export interface SamplePortrait {
   expectedCase: string;
   description: string;
   imageUrl: string;
+  staticPreview: {
+    predictedAge: number;
+    hairLength: HairLength;
+    hairDescription: string;
+    actualGender: GenderLabel;
+    faceBox: NormalizedBox;
+    hairBox: NormalizedBox;
+  };
 }
 
 export interface RepoFile {

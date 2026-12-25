@@ -1,3 +1,7 @@
+import sampleManLong from '../assets/images/sample_man_long_hair_1798184968814.jpg';
+import sampleWomanShort from '../assets/images/sample_woman_short_hair_1798184969247.jpg';
+import sampleSeniorManLong from '../assets/images/sample_senior_man_long_hair_1798184970188.jpg';
+import sampleTeenGirlShort from '../assets/images/sample_teen_girl_short_hair_1798184969081.jpg';
 import type { SamplePortrait } from '../types.ts';
 
 export const SAMPLE_PORTRAITS: SamplePortrait[] = [
@@ -7,7 +11,15 @@ export const SAMPLE_PORTRAITS: SamplePortrait[] = [
     shortLabel: '25M · Long',
     expectedCase: 'Override → Female',
     description: 'Inside 20–30 window with long hair; overrides biological Male to Female.',
-    imageUrl: '/src/assets/images/sample_man_long_hair_1798184968814.jpg',
+    imageUrl: sampleManLong,
+    staticPreview: {
+      predictedAge: 25,
+      hairLength: 'Long',
+      hairDescription: 'Long dark wavy hair flowing past shoulders',
+      actualGender: 'Male',
+      faceBox: { ymin: 185, xmin: 295, ymax: 615, xmax: 705 },
+      hairBox: { ymin: 55, xmin: 95, ymax: 760, xmax: 905 },
+    },
   },
   {
     id: 'woman-25-short',
@@ -15,7 +27,15 @@ export const SAMPLE_PORTRAITS: SamplePortrait[] = [
     shortLabel: '25F · Short',
     expectedCase: 'Override → Male',
     description: 'Inside 20–30 window with short hair; overrides biological Female to Male.',
-    imageUrl: '/src/assets/images/sample_woman_short_hair_1798184969247.jpg',
+    imageUrl: sampleWomanShort,
+    staticPreview: {
+      predictedAge: 25,
+      hairLength: 'Short',
+      hairDescription: 'Short cropped pixie cut above ears and chin',
+      actualGender: 'Female',
+      faceBox: { ymin: 195, xmin: 300, ymax: 605, xmax: 700 },
+      hairBox: { ymin: 60, xmin: 255, ymax: 440, xmax: 750 },
+    },
   },
   {
     id: 'man-48-long',
@@ -23,7 +43,15 @@ export const SAMPLE_PORTRAITS: SamplePortrait[] = [
     shortLabel: '48M · Long',
     expectedCase: 'Passthrough → Male',
     description: 'Above 30 threshold; ignores long hair and keeps biological Male.',
-    imageUrl: '/src/assets/images/sample_senior_man_long_hair_1798184970188.jpg',
+    imageUrl: sampleSeniorManLong,
+    staticPreview: {
+      predictedAge: 48,
+      hairLength: 'Long',
+      hairDescription: 'Long graying wavy hair flowing past shoulders',
+      actualGender: 'Male',
+      faceBox: { ymin: 185, xmin: 295, ymax: 625, xmax: 705 },
+      hairBox: { ymin: 55, xmin: 80, ymax: 755, xmax: 920 },
+    },
   },
   {
     id: 'girl-15-short',
@@ -31,6 +59,14 @@ export const SAMPLE_PORTRAITS: SamplePortrait[] = [
     shortLabel: '15F · Short',
     expectedCase: 'Passthrough → Female',
     description: 'Below 20 threshold; ignores short hair and keeps biological Female.',
-    imageUrl: '/src/assets/images/sample_teen_girl_short_hair_1798184969081.jpg',
+    imageUrl: sampleTeenGirlShort,
+    staticPreview: {
+      predictedAge: 15,
+      hairLength: 'Short',
+      hairDescription: 'Short dark pixie cut well above jawline',
+      actualGender: 'Female',
+      faceBox: { ymin: 195, xmin: 305, ymax: 585, xmax: 695 },
+      hairBox: { ymin: 65, xmin: 270, ymax: 420, xmax: 730 },
+    },
   },
 ];

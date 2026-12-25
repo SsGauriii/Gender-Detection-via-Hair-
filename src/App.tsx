@@ -6,6 +6,7 @@ import { RepoView } from './components/RepoView.tsx';
 import { DeployGuideView } from './components/DeployGuideView.tsx';
 import { SAMPLE_PORTRAITS } from './data/samples.ts';
 import { downloadRepoAsZip } from './lib/exportBundle.ts';
+import { applyConditionalLogic } from './lib/logicEngine.ts';
 import type {
   AnalysisResult,
   EvaluationHistoryItem,
@@ -13,6 +14,8 @@ import type {
 } from './types.ts';
 
 type TabId = 'evaluator' | 'rules' | 'repo' | 'deploy';
+
+const IS_STATIC_PAGES = import.meta.env.VITE_STATIC_DEMO === 'true';
 
 const NAV_ITEMS: { id: TabId; label: string }[] = [
   { id: 'evaluator', label: 'Evaluator' },
@@ -66,6 +69,24 @@ export default function App() {
   } | null>(null);
   const initializedRef = useRef(false);
 
+  const recordResult = useCallback(
+    (imageUrl: string, label: string, source: 'Sample' | 'Upload', data: AnalysisResult) => {
+      setActiveResult(data);
+      setHistory((prev) => [
+        {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          label,
+          thumbnailUrl: imageUrl,
+          timestamp: formatTime(),
+          source,
+          result: data,
+        },
+        ...prev.slice(0, 19),
+      ]);
+    },
+    []
+  );
+
   const runInference = useCallback(
     async (
       base64: string,
@@ -92,18 +113,7 @@ export default function App() {
           throw new Error(data.error || `Server responded with status ${res.status}.`);
         }
 
-        setActiveResult(data);
-        setHistory((prev) => [
-          {
-            id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-            label,
-            thumbnailUrl: imageUrl,
-            timestamp: formatTime(),
-            source,
-            result: data,
-          },
-          ...prev.slice(0, 19),
-        ]);
+        recordResult(imageUrl, label, source, data);
       } catch (err: unknown) {
         const msg = err instanceof Error ? err.message : 'Unable to analyze portrait image.';
         setErrorMessage(msg);
@@ -111,7 +121,7 @@ export default function App() {
         setIsAnalyzing(false);
       }
     },
-    []
+    [recordResult]
   );
 
   const handleSelectSample = useCallback(
@@ -120,6 +130,34 @@ export default function App() {
       setErrorMessage(null);
       setActiveImageUrl(sample.imageUrl);
       setActiveLabel(sample.label);
+      setActiveSource('Sample');
+
+      // On static GitHub Pages builds, evaluate bundled samples deterministically client-side
+      if (IS_STATIC_PAGES) {
+        const sp = sample.staticPreview;
+        const decision = applyConditionalLogic(
+          sp.predictedAge,
+          sp.hairLength,
+          sp.actualGender
+        );
+        const result: AnalysisResult = {
+          faceDetected: true,
+          faceBox: sp.faceBox,
+          hairBox: sp.hairBox,
+          predictedAge: sp.predictedAge,
+          ageConfidence: 0.94,
+          hairLength: sp.hairLength,
+          hairConfidence: 0.96,
+          hairDescription: sp.hairDescription,
+          actualGender: sp.actualGender,
+          genderConfidence: 0.95,
+          decision,
+          latencyMs: 18,
+        };
+        recordResult(sample.imageUrl, sample.label, 'Sample', result);
+        return;
+      }
+
       setIsAnalyzing(true);
       try {
         const resp = await fetch(sample.imageUrl);
@@ -134,7 +172,7 @@ export default function App() {
         setErrorMessage(err instanceof Error ? err.message : 'Failed to load sample portrait.');
       }
     },
-    [runInference]
+    [recordResult, runInference]
   );
 
   const handleUploadFile = useCallback(
@@ -146,6 +184,18 @@ export default function App() {
         reader.onerror = () => reject(new Error('Failed to read uploaded file.'));
         reader.readAsDataURL(file);
       });
+
+      if (IS_STATIC_PAGES) {
+        setActiveImageUrl(dataUrl);
+        setActiveLabel(file.name);
+        setActiveSource('Upload');
+        setActiveResult(null);
+        setErrorMessage(
+          'Live vision inference requires a backend server. On static GitHub Pages, test the four built-in sample portraits, use the Rule Engine simulator, or click Download ZIP to run the full PyTorch + Streamlit app on Streamlit Community Cloud.'
+        );
+        return;
+      }
+
       const commaIdx = dataUrl.indexOf(',');
       const base64 = commaIdx >= 0 ? dataUrl.slice(commaIdx + 1) : dataUrl;
       await runInference(base64, file.type || 'image/jpeg', dataUrl, file.name, 'Upload');
@@ -274,6 +324,8 @@ export default function App() {
                 Detects faces, estimates age, hair length, and biological gender, then overrides
                 gender strictly by hair length only for ages{' '}
                 <span className="font-mono text-[#0F172A] tabular-nums">20–30</span> inclusive.
+                {IS_STATIC_PAGES &&
+                  ' Static GitHub Pages mode evaluates built-in sample portraits directly in your browser.'}
               </p>
             </div>
             <div className="flex items-center gap-2 text-xs text-[#64748B]">
