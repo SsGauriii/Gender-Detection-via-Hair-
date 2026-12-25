@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 import {
   AlertTriangle,
-  ArrowRight,
   CheckCircle2,
   RotateCcw,
   Trash2,
@@ -23,7 +22,6 @@ interface EvaluatorViewProps {
   onRestoreHistory: (item: EvaluationHistoryItem) => void;
   onClearHistory: () => void;
   onRetryActive: () => void;
-  onOpenRuleSimulator: () => void;
 }
 
 function AgeWindowBar({ age }: { age: number }) {
@@ -77,7 +75,6 @@ export function EvaluatorView({
   onRestoreHistory,
   onClearHistory,
   onRetryActive,
-  onOpenRuleSimulator,
 }: EvaluatorViewProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -333,14 +330,7 @@ export function EvaluatorView({
             <div className="flex-1 border border-[#E4E6E9] bg-white p-5">
               <div className="mb-4 flex items-baseline justify-between gap-2 border-b border-[#F0F1F3] pb-3">
                 <h2 className="text-sm font-semibold text-[#18181B]">Final Logic-Adjusted Output</h2>
-                <button
-                  type="button"
-                  onClick={onOpenRuleSimulator}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#27272A] hover:underline whitespace-nowrap shrink-0"
-                >
-                  Open simulator
-                  <ArrowRight className="h-3 w-3" />
-                </button>
+                <span className="text-[11px] text-[#71717A]">Conditional rule</span>
               </div>
 
               {!activeResult ? (
