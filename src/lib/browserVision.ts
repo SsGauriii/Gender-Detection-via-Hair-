@@ -364,8 +364,28 @@ interface ZoneStats {
   count: number;
 }
 
+function getCb(r: number, g: number, b: number): number {
+  return 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+}
+
 function getCr(r: number, g: number, b: number): number {
   return 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+}
+
+function trimmedMean(values: number[], keepRatio = 0.7): number {
+  if (values.length === 0) return 0;
+  const sorted = [...values].sort((a, b) => a - b);
+  const end = Math.max(1, Math.floor(sorted.length * keepRatio));
+  let sum = 0;
+  for (let i = 0; i < end; i++) sum += sorted[i];
+  return sum / end;
+}
+
+function percentile(values: number[], q: number): number {
+  if (values.length === 0) return 0;
+  const sorted = [...values].sort((a, b) => a - b);
+  const idx = Math.max(0, Math.min(sorted.length - 1, Math.floor(sorted.length * q)));
+  return sorted[idx];
 }
 
 function analyzeFacialHair(
@@ -390,7 +410,7 @@ function analyzeFacialHair(
     return luminance(r, g, b);
   };
 
-  // 3x3 high-pass micro-texture residual (stubble & beard strands spike strongly; smooth shadows stay near 0)
+  // 3x3 high-pass micro-texture residual (stubble, dark beard edges, and gray beard strands spike strongly)
   const getHighPass = (x: number, y: number): number => {
     const cx = Math.round(x);
     const cy = Math.round(y);
@@ -428,6 +448,11 @@ function analyzeFacialHair(
 
   const leftEyeBottomY = Math.max(...leftEye.map((p) => p.y));
   const rightEyeBottomY = Math.max(...rightEye.map((p) => p.y));
+  const leftEyeInnerX = Math.max(...leftEye.map((p) => p.x));
+  const leftEyeOuterX = Math.min(...leftEye.map((p) => p.x));
+  const rightEyeInnerX = Math.min(...rightEye.map((p) => p.x));
+  const rightEyeOuterX = Math.max(...rightEye.map((p) => p.x));
+
   const noseTipY = nose[3].y;
   const noseBottomY = Math.max(nose[4].y, nose[6].y, nose[8].y);
   const noseLeftX = nose[4].x;
@@ -440,13 +465,13 @@ function analyzeFacialHair(
   const lowerLipBottomY = Math.max(mouth[8].y, mouth[9].y, mouth[10].y);
   const chinTipY = jaw[8].y;
 
-  // 1. Sample self-normalized reference smooth skin from upper cheeks (below eyes, above beard line)
+  // 1. Sample INNER upper cheeks (under the eyes, away from hair hanging over the outer jaw/sideburns)
   const refPixels: RGB[] = [];
   const refHPs: number[] = [];
   const refLumas: number[] = [];
   const refCrs: number[] = [];
 
-  const sampleRefRect = (x1: number, y1: number, x2: number, y2: number) => {
+  const sampleRefRect = (x1: number, y1: number, x2: number, y2: number, requireSkin: boolean) => {
     const sx1 = Math.max(2, Math.floor(Math.min(x1, x2)));
     const sx2 = Math.min(width - 3, Math.ceil(Math.max(x1, x2)));
     const sy1 = Math.max(2, Math.floor(Math.min(y1, y2)));
@@ -455,35 +480,62 @@ function analyzeFacialHair(
     for (let y = sy1; y <= sy2; y += step) {
       for (let x = sx1; x <= sx2; x += step) {
         const p = getPixel(x, y);
+        const yv = luminance(p[0], p[1], p[2]);
+        const cbv = getCb(p[0], p[1], p[2]);
+        const crv = getCr(p[0], p[1], p[2]);
+        if (requireSkin && !(yv > 50 && cbv >= 74 && cbv <= 132 && crv >= 130 && crv <= 176)) {
+          continue;
+        }
         refPixels.push(p);
         refHPs.push(getHighPass(x, y));
-        refLumas.push(luminance(p[0], p[1], p[2]));
-        refCrs.push(getCr(p[0], p[1], p[2]));
+        refLumas.push(yv);
+        refCrs.push(crv);
       }
     }
   };
 
-  // Left & right upper cheek pads
+  // Strict inner cheek zones aligned strictly under the eyes, never touching outer hair
   sampleRefRect(
-    jaw[1].x + fw * 0.08,
-    leftEyeBottomY + fh * 0.06,
-    noseLeftX - fw * 0.05,
-    noseTipY
+    leftEyeOuterX + (leftEyeInnerX - leftEyeOuterX) * 0.12,
+    leftEyeBottomY + fh * 0.08,
+    noseLeftX - fw * 0.03,
+    noseTipY - fh * 0.02,
+    true
   );
   sampleRefRect(
-    noseRightX + fw * 0.05,
-    rightEyeBottomY + fh * 0.06,
-    jaw[15].x - fw * 0.08,
-    noseTipY
+    noseRightX + fw * 0.03,
+    rightEyeBottomY + fh * 0.08,
+    rightEyeOuterX - (rightEyeOuterX - rightEyeInnerX) * 0.12,
+    noseTipY - fh * 0.02,
+    true
   );
 
-  // Fallback to forehead center if cheeks were tiny
-  if (refPixels.length < 18) {
+  // Add nose bridge center as backup (always hair-free!)
+  if (refPixels.length < 16) {
     sampleRefRect(
-      faceBoxPx.x + fw * 0.28,
-      faceBoxPx.y + fh * 0.06,
-      faceBoxPx.x + fw * 0.72,
-      faceBoxPx.y + fh * 0.20
+      noseLeftX + (noseRightX - noseLeftX) * 0.2,
+      Math.min(leftEyeBottomY, rightEyeBottomY) - fh * 0.04,
+      noseRightX - (noseRightX - noseLeftX) * 0.2,
+      noseTipY - fh * 0.02,
+      false
+    );
+  }
+
+  // Last-resort inner cheek fallback without skin filter (for very dark/cool lighting)
+  if (refPixels.length < 10) {
+    sampleRefRect(
+      leftEyeOuterX,
+      leftEyeBottomY + fh * 0.08,
+      noseLeftX,
+      noseTipY,
+      false
+    );
+    sampleRefRect(
+      noseRightX,
+      rightEyeBottomY + fh * 0.08,
+      rightEyeOuterX,
+      noseTipY,
+      false
     );
   }
 
@@ -496,15 +548,13 @@ function analyzeFacialHair(
   }
 
   const refSkin = medianRGB(refPixels);
-  const refLuma = [...refLumas].sort((a, b) => a - b)[Math.floor(refLumas.length / 2)];
-  const refCr = [...refCrs].sort((a, b) => a - b)[Math.floor(refCrs.length / 2)];
-  const refHP = Math.max(
-    1.8,
-    [...refHPs].sort((a, b) => a - b)[Math.floor(refHPs.length / 2)] * 1.15
-  );
+  const refLuma = percentile(refLumas, 0.5);
+  const refCr = percentile(refCrs, 0.5);
+  // Trimmed mean ignores stray eyebrow/hair edges so refHP stays pure smooth skin (typically 1.2–3.0)
+  const refHP = Math.max(1.4, Math.min(3.8, trimmedMean(refHPs, 0.65) * 1.08));
 
-  const measurePoints = (points: Array<[number, number]>): ZoneStats => {
-    let hpSum = 0;
+  const measurePoints = (points: Array<[number, number]>, excludeLips: boolean): ZoneStats => {
+    const hps: number[] = [];
     let lumaSum = 0;
     let crSum = 0;
     let nonSkin = 0;
@@ -518,23 +568,29 @@ function analyzeFacialHair(
       const p = getPixel(x, y);
       const l = luminance(p[0], p[1], p[2]);
       const cr = getCr(p[0], p[1], p[2]);
+
+      // Skip pink/red lip pixels so clean-shaven mouth edges never skew mustache/chin scores
+      if (excludeLips && cr > refCr + 7.5) continue;
+
       const hp = getHighPass(x, y);
       const dSkin = rgbDist(p, refSkin);
 
-      hpSum += hp;
+      hps.push(hp);
       lumaSum += l;
       crSum += cr;
-      // Beard pixels either deviate strongly in RGB from smooth cheek skin OR lose skin redness (gray/black/brown)
-      if (dSkin > 34 || cr < refCr - 6.5) nonSkin++;
-      if (l < refLuma - 20) dark++;
+      if (dSkin > 30 || cr < refCr - 5.5) nonSkin++;
+      if (l < refLuma - 18) dark++;
       count++;
     }
 
     if (count === 0) {
       return { hpMean: 0, lumaMean: refLuma, crMean: refCr, nonSkinFrac: 0, darkFrac: 0, count: 0 };
     }
+    // Blend mean high-pass with 75th percentile so dense beards & patchy stubble both register strongly
+    const hpMean = hps.reduce((a, b) => a + b, 0) / count;
+    const hpP75 = percentile(hps, 0.75);
     return {
-      hpMean: hpSum / count,
+      hpMean: hpMean * 0.55 + hpP75 * 0.45,
       lumaMean: lumaSum / count,
       crMean: crSum / count,
       nonSkinFrac: nonSkin / count,
@@ -548,7 +604,7 @@ function analyzeFacialHair(
     y1: number,
     x2: number,
     y2: number,
-    maxCols = 16,
+    maxCols = 18,
     maxRows = 10
   ): Array<[number, number]> => {
     const lx = Math.min(x1, x2);
@@ -566,31 +622,31 @@ function analyzeFacialHair(
     return pts;
   };
 
-  // Zone A: Mustache / philtrum band between nose base and top lip
+  // Zone A: Mustache / philtrum band strictly between nose base and top lip
   const philtrumGap = Math.max(4, upperLipTopY - noseBottomY);
   const mustachePts = buildRectGrid(
-    mouthLeftX + mouthW * 0.04,
-    noseBottomY + philtrumGap * 0.14,
-    mouthRightX - mouthW * 0.04,
-    upperLipTopY - philtrumGap * 0.16,
+    mouthLeftX + mouthW * 0.06,
+    noseBottomY + philtrumGap * 0.16,
+    mouthRightX - mouthW * 0.06,
+    upperLipTopY - philtrumGap * 0.22,
     18,
     7
   );
-  const mustache = measurePoints(mustachePts);
+  const mustache = measurePoints(mustachePts, true);
 
-  // Zone B: Chin / soul-patch band below lower lip
+  // Zone B: Chin / goatee band strictly below lower lip down to chin tip
   const chinGap = Math.max(6, chinTipY - lowerLipBottomY);
   const chinPts = buildRectGrid(
-    mouthLeftX + mouthW * 0.08,
-    lowerLipBottomY + chinGap * 0.18,
-    mouthRightX - mouthW * 0.08,
-    chinTipY - chinGap * 0.08,
+    mouthLeftX + mouthW * 0.06,
+    lowerLipBottomY + chinGap * 0.22,
+    mouthRightX - mouthW * 0.06,
+    chinTipY - chinGap * 0.06,
     18,
     10
   );
-  const chin = measurePoints(chinPts);
+  const chin = measurePoints(chinPts, true);
 
-  // Zone C: Lower jawline contour (inward from jaw[3..6] and jaw[10..13] to avoid background/hair)
+  // Zone C: Lower jawline contour (inward from jaw[4..7] and jaw[9..12])
   const jawPts: Array<[number, number]> = [];
   const sampleJawIndices = (indices: number[], dir: 1 | -1) => {
     for (const i of indices) {
@@ -599,38 +655,41 @@ function analyzeFacialHair(
       for (let t = 0; t <= 0.75; t += 0.25) {
         const bx = p.x + (next.x - p.x) * t;
         const by = p.y + (next.y - p.y) * t;
-        for (const inward of [0.06, 0.10, 0.14, 0.18]) {
-          jawPts.push([bx + dir * fw * inward, by - fh * 0.025]);
+        for (const inward of [0.05, 0.09, 0.13, 0.17]) {
+          jawPts.push([bx + dir * fw * inward, by - fh * 0.02]);
         }
       }
     }
   };
-  sampleJawIndices([3, 4, 5, 6], 1);
-  sampleJawIndices([10, 11, 12, 13], -1);
-  const jawBand = measurePoints(jawPts);
+  sampleJawIndices([4, 5, 6], 1);
+  sampleJawIndices([10, 11, 12], -1);
+  const jawBand = measurePoints(jawPts, true);
 
-  // Compute per-zone facial hair score combining high-pass stubble texture, skin deviation, and darkening
+  // Score each zone using BOTH normalized texture ratio AND absolute micro-texture (immune to dark/gray beard flatness)
   const scoreZone = (z: ZoneStats): number => {
-    if (z.count < 12) return 0;
+    if (z.count < 8) return 0;
     const hpRatio = z.hpMean / refHP;
     const lumaDrop = Math.max(0, refLuma - z.lumaMean);
     const crDrop = Math.max(0, refCr - z.crMean);
 
-    // Texture excess works for BOTH dark beards, stubble, AND silver/gray beards!
-    const texScore = Math.max(0, Math.min(1, (hpRatio - 1.35) / 1.55));
-    const chromaScore = Math.max(0, Math.min(1, (z.nonSkinFrac - 0.18) / 0.55));
+    const texRatioScore = Math.max(0, Math.min(1, (hpRatio - 1.30) / 1.40));
+    const texAbsScore = Math.max(0, Math.min(1, (z.hpMean - 3.1) / 3.8));
+    const texScore = Math.max(texRatioScore, texAbsScore * 0.95);
+
+    const chromaScore = Math.max(0, Math.min(1, (z.nonSkinFrac - 0.22) / 0.50));
     const darkScore = Math.max(
       0,
-      Math.min(1, (lumaDrop - 12) / 36) * 0.65 + Math.min(1, z.darkFrac / 0.55) * 0.35
+      Math.min(1, (lumaDrop - 14) / 38) * 0.6 + Math.min(1, z.darkFrac / 0.55) * 0.4
     );
-    const desatScore = Math.max(0, Math.min(1, (crDrop - 3.0) / 10.0));
+    const desatScore = Math.max(0, Math.min(1, (crDrop - 3.5) / 10.0));
 
-    // Guard smooth shadows: if texture ratio is very low (< 1.25), discount darkness heavily
-    const shadowDiscount = hpRatio < 1.25 ? 0.35 : hpRatio < 1.45 ? 0.7 : 1.0;
+    // Only lightly discount pure smooth shadows (when BOTH ratio and absolute texture are low)
+    const smoothShadow = hpRatio < 1.25 && z.hpMean < 3.0;
+    const shadowDiscount = smoothShadow ? 0.42 : 1.0;
 
     return Math.min(
       1,
-      (texScore * 0.44 + chromaScore * 0.24 + darkScore * 0.20 + desatScore * 0.12) *
+      (texScore * 0.52 + chromaScore * 0.22 + darkScore * 0.16 + desatScore * 0.10) *
         shadowDiscount
     );
   };
@@ -644,17 +703,17 @@ function analyzeFacialHair(
   const combinedScore = avgTopTwo * 0.72 + zoneScores[2] * 0.28;
 
   const hasFacialHair =
-    combinedScore >= 0.33 || (zoneScores[0] >= 0.56 && zoneScores[1] >= 0.26);
+    combinedScore >= 0.30 || (zoneScores[0] >= 0.52 && zoneScores[1] >= 0.22);
 
-  const margin = Math.abs(combinedScore - 0.33);
+  const margin = Math.abs(combinedScore - 0.30);
   const facialHairConfidence = Number(
-    Math.max(0.58, Math.min(0.96, 0.60 + margin * 1.1)).toFixed(3)
+    Math.max(0.58, Math.min(0.97, 0.62 + margin * 1.1)).toFixed(3)
   );
 
   let facialHairDescription = 'Clean-shaven lower face (no beard or stubble detected)';
   if (hasFacialHair) {
     const style =
-      combinedScore >= 0.62
+      combinedScore >= 0.60
         ? 'Full beard / thick mustache'
         : mustacheScore > jawScore && mustacheScore > chinScore
           ? 'Visible mustache / upper-lip stubble'
