@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { EvaluatorView } from './components/EvaluatorView.tsx';
 import { SAMPLE_PORTRAITS } from './data/samples.ts';
+import { analyzePortraitInBrowser } from './lib/browserVision.ts';
 import { applyConditionalLogic } from './lib/logicEngine.ts';
 import type {
   AnalysisResult,
@@ -45,8 +46,8 @@ export default function App() {
   const [history, setHistory] = useState<EvaluationHistoryItem[]>([]);
 
   const lastPayloadRef = useRef<{
-    base64: string;
-    mimeType: string;
+    base64?: string;
+    mimeType?: string;
     imageUrl: string;
     label: string;
     source: 'Sample' | 'Upload';
@@ -71,7 +72,30 @@ export default function App() {
     []
   );
 
-  const runInference = useCallback(
+  const runBrowserInference = useCallback(
+    async (imageUrl: string, label: string, source: 'Sample' | 'Upload') => {
+      lastPayloadRef.current = { imageUrl, label, source };
+      setActiveImageUrl(imageUrl);
+      setActiveLabel(label);
+      setActiveSource(source);
+      setErrorMessage(null);
+      setIsAnalyzing(true);
+      try {
+        const result = await analyzePortraitInBrowser(imageUrl);
+        recordResult(imageUrl, label, source, result);
+      } catch (err: unknown) {
+        setActiveResult(null);
+        setErrorMessage(
+          err instanceof Error ? err.message : 'Unable to analyze portrait in browser.'
+        );
+      } finally {
+        setIsAnalyzing(false);
+      }
+    },
+    [recordResult]
+  );
+
+  const runServerInference = useCallback(
     async (
       base64: string,
       mimeType: string,
@@ -148,13 +172,13 @@ export default function App() {
         }
         const blob = await resp.blob();
         const { base64, mimeType } = await blobToBase64(blob);
-        await runInference(base64, mimeType, sample.imageUrl, sample.label, 'Sample');
+        await runServerInference(base64, mimeType, sample.imageUrl, sample.label, 'Sample');
       } catch (err: unknown) {
         setIsAnalyzing(false);
         setErrorMessage(err instanceof Error ? err.message : 'Failed to load sample portrait.');
       }
     },
-    [recordResult, runInference]
+    [recordResult, runServerInference]
   );
 
   const handleUploadFile = useCallback(
@@ -167,34 +191,32 @@ export default function App() {
       });
 
       if (IS_STATIC_PAGES) {
-        setActiveImageUrl(dataUrl);
-        setActiveLabel(file.name);
-        setActiveSource('Upload');
-        setActiveResult(null);
-        setErrorMessage(
-          'Live vision inference requires a backend server. Test the four built-in sample portraits on this static site.'
-        );
+        await runBrowserInference(dataUrl, file.name, 'Upload');
         return;
       }
 
       const commaIdx = dataUrl.indexOf(',');
       const base64 = commaIdx >= 0 ? dataUrl.slice(commaIdx + 1) : dataUrl;
-      await runInference(base64, file.type || 'image/jpeg', dataUrl, file.name, 'Upload');
+      await runServerInference(base64, file.type || 'image/jpeg', dataUrl, file.name, 'Upload');
     },
-    [runInference]
+    [runBrowserInference, runServerInference]
   );
 
   const handleRetryActive = useCallback(() => {
     const payload = lastPayloadRef.current;
     if (!payload) return;
-    void runInference(
+    if (IS_STATIC_PAGES || !payload.base64) {
+      void runBrowserInference(payload.imageUrl, payload.label, payload.source);
+      return;
+    }
+    void runServerInference(
       payload.base64,
-      payload.mimeType,
+      payload.mimeType || 'image/jpeg',
       payload.imageUrl,
       payload.label,
       payload.source
     );
-  }, [runInference]);
+  }, [runBrowserInference, runServerInference]);
 
   const handleRestoreHistory = useCallback((item: EvaluationHistoryItem) => {
     setActiveImageUrl(item.thumbnailUrl);
