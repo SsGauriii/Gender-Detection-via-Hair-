@@ -245,7 +245,7 @@ export default function App() {
             HairLogic Lab
           </span>
           <span className="text-xs text-[#71717A] whitespace-nowrap shrink-0">
-            Age-gated hair length classifier
+            Facial-feature gender & hair classifier
           </span>
         </div>
       </header>
@@ -258,11 +258,10 @@ export default function App() {
               Long Hair Identification
             </h1>
             <p className="max-w-2xl text-xs leading-relaxed text-[#71717A]">
-              Detects faces, estimates age, hair length, facial hair, and biological gender.
-              Visible facial hair always classifies as{' '}
-              <span className="font-medium text-[#18181B]">Male</span>; otherwise, hair length
-              overrides gender only for ages{' '}
-              <span className="font-mono text-[#18181B] tabular-nums">20–30</span> inclusive.
+              Estimates age, hair length, facial hair, and actual gender from facial structure.
+              Hair length and age never override gender—visible facial hair confirms{' '}
+              <span className="font-medium text-[#18181B]">Male</span>, and clean-shaven faces
+              use the facial-feature prediction directly.
             </p>
           </div>
           <div className="flex items-center gap-2 text-xs text-[#71717A]">
@@ -288,8 +287,8 @@ export default function App() {
 
       <footer className="mt-10 border-t border-[#E4E6E9] bg-white">
         <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-4 py-4 text-xs text-[#71717A] sm:px-6 lg:px-8">
-          <span>HairLogic Lab · Conditional age-gated hair length classification</span>
-          <span className="font-mono text-[11px] tabular-nums">Rule window: 20–30 yrs</span>
+          <span>HairLogic Lab · Facial-feature gender, age, hair length & facial hair detection</span>
+          <span className="font-mono text-[11px]">Mode: Facial Features + Facial Hair</span>
         </div>
       </footer>
     </div>

@@ -790,13 +790,72 @@ export async function analyzePortraitInBrowser(imageUrl: string): Promise<Analys
     xmax: Math.max(1, Math.min(1000, Math.round(((box.x + box.width) / width) * 1000))),
   };
 
-  const predictedAge = Math.max(1, Math.min(100, Math.round(detection.age)));
+  const rawMaleProb = (
+    gender: string,
+    prob: number
+  ): number => (gender === 'male' ? prob : 1 - prob);
+
+  const maleProbs: number[] = [rawMaleProb(detection.gender, detection.genderProbability)];
+  const ageEstimates: number[] = [detection.age];
+
+  // Multi-pass test-time augmentation (padded crop + horizontally mirrored crop) stabilizes side-profile & B&W lighting
+  try {
+    const padX = box.width * 0.22;
+    const padY = box.height * 0.22;
+    const cx1 = Math.max(0, Math.floor(box.x - padX));
+    const cy1 = Math.max(0, Math.floor(box.y - padY));
+    const cx2 = Math.min(width, Math.ceil(box.x + box.width + padX));
+    const cy2 = Math.min(height, Math.ceil(box.y + box.height + padY));
+    const cw = Math.max(32, cx2 - cx1);
+    const ch = Math.max(32, cy2 - cy1);
+
+    const cropCanvas = document.createElement('canvas');
+    cropCanvas.width = cw;
+    cropCanvas.height = ch;
+    const cropCtx = cropCanvas.getContext('2d');
+
+    const flipCanvas = document.createElement('canvas');
+    flipCanvas.width = cw;
+    flipCanvas.height = ch;
+    const flipCtx = flipCanvas.getContext('2d');
+
+    if (cropCtx && flipCtx) {
+      cropCtx.drawImage(canvas, cx1, cy1, cw, ch, 0, 0, cw, ch);
+      flipCtx.translate(cw, 0);
+      flipCtx.scale(-1, 1);
+      flipCtx.drawImage(cropCanvas, 0, 0);
+
+      const [cropPred, flipPred] = await Promise.all([
+        faceapi.nets.ageGenderNet.predictAgeAndGender(cropCanvas),
+        faceapi.nets.ageGenderNet.predictAgeAndGender(flipCanvas),
+      ]);
+
+      const cropRes = Array.isArray(cropPred) ? cropPred[0] : cropPred;
+      const flipRes = Array.isArray(flipPred) ? flipPred[0] : flipPred;
+
+      if (cropRes && typeof cropRes.genderProbability === 'number') {
+        maleProbs.push(rawMaleProb(cropRes.gender, cropRes.genderProbability));
+        if (typeof cropRes.age === 'number') ageEstimates.push(cropRes.age);
+      }
+      if (flipRes && typeof flipRes.genderProbability === 'number') {
+        maleProbs.push(rawMaleProb(flipRes.gender, flipRes.genderProbability));
+        if (typeof flipRes.age === 'number') ageEstimates.push(flipRes.age);
+      }
+    }
+  } catch {
+    // Gracefully fall back to the primary aligned detection pass
+  }
+
+  const avgMaleProb = maleProbs.reduce((sum, p) => sum + p, 0) / maleProbs.length;
+  const avgAge = ageEstimates.reduce((sum, a) => sum + a, 0) / ageEstimates.length;
+
+  const predictedAge = Math.max(1, Math.min(100, Math.round(avgAge)));
   const ageConfidence = Number(
     Math.max(0.65, Math.min(0.95, detection.detection.score)).toFixed(3)
   );
-  const actualGender: GenderLabel = detection.gender === 'female' ? 'Female' : 'Male';
+  const actualGender: GenderLabel = avgMaleProb >= 0.5 ? 'Male' : 'Female';
   const genderConfidence = Number(
-    Math.max(0.5, Math.min(0.99, detection.genderProbability)).toFixed(3)
+    Math.max(0.5, Math.min(0.99, Math.max(avgMaleProb, 1 - avgMaleProb))).toFixed(3)
   );
 
   const jawPoints = detection.landmarks.getJawOutline();

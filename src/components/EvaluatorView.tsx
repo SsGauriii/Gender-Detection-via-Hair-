@@ -24,40 +24,36 @@ interface EvaluatorViewProps {
   onRetryActive: () => void;
 }
 
-function AgeWindowBar({ age }: { age: number }) {
-  const maxAge = 65;
-  const clamped = Math.max(0, Math.min(maxAge, age));
-  const minPct = (20 / maxAge) * 100;
-  const maxPct = (30 / maxAge) * 100;
-  const markerPct = (clamped / maxAge) * 100;
-  const inside = age >= 20 && age <= 30;
+function GenderConfidenceBar({
+  confidence,
+  confirmedByBeard,
+}: {
+  confidence: number;
+  confirmedByBeard: boolean;
+}) {
+  const pct = Math.max(0, Math.min(100, Math.round(confidence * 100)));
+  const lowConf = !confirmedByBeard && confidence < 0.72;
 
   return (
     <div className="space-y-1.5">
-      <div className="relative h-6 w-full bg-[#F0F1F3]">
-        {/* Shaded [20, 30] inclusive override zone */}
+      <div className="relative h-2.5 w-full overflow-hidden bg-[#F0F1F3]">
         <div
-          className="absolute inset-y-0 border-x border-[#27272A]/60 bg-[#526D7A]/10"
-          style={{ left: `${minPct}%`, width: `${maxPct - minPct}%` }}
-        />
-        {/* Active Age Marker */}
-        <div
-          className={`absolute top-0 bottom-0 w-0.5 transition-all duration-200 ${
-            inside ? 'bg-[#855A1F]' : 'bg-[#2F6652]'
+          className={`h-full transition-all duration-200 ${
+            lowConf ? 'bg-[#855A1F]' : 'bg-[#2F6652]'
           }`}
-          style={{ left: `${markerPct}%` }}
-        />
-        <div
-          className={`absolute -top-1 h-2 w-2 -translate-x-1/2 rotate-45 ${
-            inside ? 'bg-[#855A1F]' : 'bg-[#2F6652]'
-          }`}
-          style={{ left: `${markerPct}%` }}
+          style={{ width: `${confirmedByBeard ? Math.max(pct, 90) : pct}%` }}
         />
       </div>
       <div className="flex items-center justify-between font-mono text-[11px] text-[#71717A] tabular-nums">
-        <span>0</span>
-        <span className="font-medium text-[#27272A]">Override window: 20 – 30 yrs</span>
-        <span>65+</span>
+        <span>0%</span>
+        <span className="font-medium text-[#27272A]">
+          {confirmedByBeard
+            ? 'Confirmed by facial hair'
+            : lowConf
+              ? `Low confidence (${pct}%) — try frontal photo`
+              : `Facial-feature confidence: ${pct}%`}
+        </span>
+        <span>100%</span>
       </div>
     </div>
   );
@@ -333,15 +329,18 @@ export function EvaluatorView({
                     {activeResult.facialHairDescription}
                   </p>
 
-                  {/* Inclusive 20-30 Age Range Scale */}
+                  {/* Gender Prediction Confidence */}
                   <div className="border-t border-[#F0F1F3] pt-4">
                     <div className="mb-2 flex items-center justify-between text-xs">
-                      <span className="font-medium text-[#3F3F46]">Age Gate Evaluation</span>
+                      <span className="font-medium text-[#3F3F46]">Gender Signal</span>
                       <span className="font-mono text-[11px] text-[#71717A] tabular-nums">
                         {activeResult.decision.ageBoundaryNote}
                       </span>
                     </div>
-                    <AgeWindowBar age={activeResult.predictedAge} />
+                    <GenderConfidenceBar
+                      confidence={activeResult.genderConfidence}
+                      confirmedByBeard={activeResult.decision.facialHairConfirmed}
+                    />
                   </div>
                 </div>
               )}
@@ -358,12 +357,10 @@ export function EvaluatorView({
                 <div className="space-y-2 py-4 text-xs text-[#71717A]">
                   <p className="font-medium text-[#3F3F46]">Decision rule summary</p>
                   <p className="leading-relaxed">
-                    If facial hair (beard, mustache, or stubble) is detected, the output is always{' '}
-                    <span className="font-medium text-[#18181B]">Male</span>—even for ages{' '}
-                    <span className="font-mono tabular-nums">20–30</span> with long hair.
-                    Otherwise, ages <span className="font-mono tabular-nums">20–30</span> use hair
-                    length (Long → Female, Short → Male), and ages outside that window return actual
-                    gender.
+                    If facial hair (beard, mustache, or stubble) is detected, the output is
+                    confirmed as <span className="font-medium text-[#18181B]">Male</span>.
+                    Otherwise, gender is predicted directly from facial features—hair length and
+                    age never override the result.
                   </p>
                 </div>
               ) : (
@@ -381,19 +378,10 @@ export function EvaluatorView({
                           <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                           <span>Confirmed by facial hair</span>
                         </div>
-                      ) : activeResult.decision.overrideApplied ? (
-                        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#855A1F]">
-                          <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-                          <span>
-                            {activeResult.decision.genderFlipped
-                              ? 'Gender overridden'
-                              : 'Hair rule applied'}
-                          </span>
-                        </div>
                       ) : (
                         <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2F6652]">
                           <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-                          <span>Actual gender passthrough</span>
+                          <span>Facial-feature prediction</span>
                         </div>
                       )}
                       <p className="mt-0.5 font-mono text-[11px] text-[#71717A]">
@@ -430,10 +418,8 @@ export function EvaluatorView({
                     <span aria-hidden="true">·</span>
                     <span>
                       {activeResult.decision.facialHairConfirmed
-                        ? 'Facial hair blocked long-hair override'
-                        : activeResult.decision.genderFlipped
-                          ? 'Flipped by hair length'
-                          : 'Unchanged'}
+                        ? 'Confirmed Male by beard/stubble'
+                        : 'Hair length ignored'}
                     </span>
                   </div>
                 </div>
@@ -520,21 +506,11 @@ export function EvaluatorView({
                     <td className="px-3 py-2.5 text-[#3F3F46]">{item.result.actualGender}</td>
                     <td className="px-3 py-2.5">
                       <span
-                        className={
-                          item.result.decision.facialHairConfirmed
-                            ? 'font-medium text-[#2F6652]'
-                            : item.result.decision.overrideApplied
-                              ? 'font-medium text-[#855A1F]'
-                              : 'font-medium text-[#2F6652]'
-                        }
+                        className="font-medium text-[#2F6652]"
                       >
                         {item.result.decision.facialHairConfirmed
                           ? 'Facial hair → Male'
-                          : item.result.decision.overrideApplied
-                            ? item.result.decision.genderFlipped
-                              ? 'Override (Flipped)'
-                              : 'Override (Matched)'
-                            : 'Passthrough'}
+                          : 'Facial features'}
                       </span>
                     </td>
                     <td className="px-3 py-2.5 font-semibold text-[#18181B]">

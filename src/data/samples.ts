@@ -10,7 +10,7 @@ export const SAMPLE_PORTRAITS: SamplePortrait[] = [
     label: '25yo Man · Long Hair',
     shortLabel: '25M · Long',
     expectedCase: 'Facial hair → Male',
-    description: 'Inside 20–30 window with long hair and beard stubble; facial hair confirms Male.',
+    description: 'Long hair with visible beard stubble; facial hair confirms Male.',
     imageUrl: sampleManLong,
     staticPreview: {
       predictedAge: 25,
@@ -28,8 +28,8 @@ export const SAMPLE_PORTRAITS: SamplePortrait[] = [
     id: 'woman-25-short',
     label: '25yo Woman · Short Hair',
     shortLabel: '25F · Short',
-    expectedCase: 'Override → Male',
-    description: 'Inside 20–30 window, no facial hair, short hair; overrides biological Female to Male.',
+    expectedCase: 'Features → Female',
+    description: 'Short hair, no facial hair; classified from facial features as Female.',
     imageUrl: sampleWomanShort,
     staticPreview: {
       predictedAge: 25,
@@ -48,7 +48,7 @@ export const SAMPLE_PORTRAITS: SamplePortrait[] = [
     label: '48yo Man · Long Hair',
     shortLabel: '48M · Long',
     expectedCase: 'Facial hair → Male',
-    description: 'Above 30 threshold with graying beard; confirms biological Male.',
+    description: 'Long graying hair with full beard; facial hair confirms Male.',
     imageUrl: sampleSeniorManLong,
     staticPreview: {
       predictedAge: 48,
@@ -66,8 +66,8 @@ export const SAMPLE_PORTRAITS: SamplePortrait[] = [
     id: 'girl-15-short',
     label: '15yo Girl · Short Hair',
     shortLabel: '15F · Short',
-    expectedCase: 'Passthrough → Female',
-    description: 'Below 20 threshold, no facial hair; keeps biological Female.',
+    expectedCase: 'Features → Female',
+    description: 'Short hair, no facial hair; classified from facial features as Female.',
     imageUrl: sampleTeenGirlShort,
     staticPreview: {
       predictedAge: 15,

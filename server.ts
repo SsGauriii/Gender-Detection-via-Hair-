@@ -104,7 +104,7 @@ async function createServer() {
         '9. hasFacialHair: true if the person has any visible beard, mustache, goatee, or stubble on the lower face; false if clean-shaven.',
         '10. facialHairConfidence: float between 0 and 1 indicating confidence in facial hair detection.',
         '11. facialHairDescription: concise objective note (e.g., "Visible beard stubble along jaw and chin" or "Clean-shaven lower face").',
-        '12. actualGender: best estimate of biological sex/presentation strictly from facial features (ignore hair length when judging facial structure — e.g., jawline, brow ridge, facial hair stubble, Adam’s apple). Return exactly "Male" or "Female".',
+        '12. actualGender: best estimate of biological sex/presentation strictly from facial features and bone structure (ignore hair length and hairstyle — use jawline angle, brow ridge, chin shape, nose bridge, neck/Adam’s apple, facial hair, including on side-profile or black-and-white photos). Return exactly "Male" or "Female".',
         '13. genderConfidence: float between 0 and 1.',
       ].join('\n');
 

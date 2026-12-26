@@ -10,6 +10,7 @@ export interface NormalizedBox {
 
 export type RuleId =
   | 'FACIAL_HAIR_MALE'
+  | 'ACTUAL_GENDER_PASSTHROUGH'
   | 'OVERRIDE_LONG_TO_FEMALE'
   | 'OVERRIDE_SHORT_TO_MALE'
   | 'PASSTHROUGH_BELOW_20'
