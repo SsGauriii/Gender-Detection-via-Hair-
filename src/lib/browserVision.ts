@@ -1,8 +1,34 @@
 import * as faceapi from '@vladmandic/face-api';
+import { env, pipeline, RawImage } from '@huggingface/transformers';
 import { applyConditionalLogic } from './logicEngine.ts';
 import type { AnalysisResult, GenderLabel, HairLength, NormalizedBox } from '../types.ts';
 
+env.allowLocalModels = false;
+env.useBrowserCache = true;
+
 let modelsLoadPromise: Promise<void> | null = null;
+type GenderClassifier = (
+  input: RawImage
+) => Promise<Array<{ label: string; score: number }>>;
+let fairFacePromise: Promise<GenderClassifier | null> | null = null;
+
+async function getFairFaceGenderClassifier(): Promise<GenderClassifier | null> {
+  if (!fairFacePromise) {
+    fairFacePromise = (async () => {
+      const clf = await pipeline(
+        'image-classification',
+        'onnx-community/fairface_gender_image_detection-ONNX',
+        { dtype: 'q8' }
+      );
+      return clf as unknown as GenderClassifier;
+    })().catch(() => {
+      // Allow retry later if transient network error, while falling back to face-api now
+      fairFacePromise = null;
+      return null;
+    });
+  }
+  return fairFacePromise;
+}
 
 function getModelBaseUrl(): string {
   const base = import.meta.env.BASE_URL || '/';
@@ -853,10 +879,44 @@ export async function analyzePortraitInBrowser(imageUrl: string): Promise<Analys
   const ageConfidence = Number(
     Math.max(0.65, Math.min(0.95, detection.detection.score)).toFixed(3)
   );
-  const actualGender: GenderLabel = avgMaleProb >= 0.5 ? 'Male' : 'Female';
-  const genderConfidence = Number(
+  let actualGender: GenderLabel = avgMaleProb >= 0.5 ? 'Male' : 'Female';
+  let genderConfidence = Number(
     Math.max(0.5, Math.min(0.99, Math.max(avgMaleProb, 1 - avgMaleProb))).toFixed(3)
   );
+
+  // Primary high-accuracy gender pass: FairFace ViT (ONNX q8) on the tight face crop
+  // (strong accuracy on side profiles, B&W lighting, and long-haired men).
+  try {
+    const fairFace = await getFairFaceGenderClassifier();
+    if (fairFace) {
+      const fPadX = box.width * 0.06;
+      const fPadY = box.height * 0.06;
+      const fx1 = Math.max(0, Math.floor(box.x - fPadX));
+      const fy1 = Math.max(0, Math.floor(box.y - fPadY));
+      const fx2 = Math.min(width, Math.ceil(box.x + box.width + fPadX));
+      const fy2 = Math.min(height, Math.ceil(box.y + box.height + fPadY));
+      const fw = Math.max(32, fx2 - fx1);
+      const fh = Math.max(32, fy2 - fy1);
+
+      const ffCanvas = document.createElement('canvas');
+      ffCanvas.width = fw;
+      ffCanvas.height = fh;
+      const ffCtx = ffCanvas.getContext('2d');
+      if (ffCtx) {
+        ffCtx.drawImage(canvas, fx1, fy1, fw, fh, 0, 0, fw, fh);
+        const rawImg = RawImage.fromCanvas(ffCanvas);
+        const outputs = await fairFace(rawImg);
+        if (Array.isArray(outputs) && outputs.length > 0) {
+          const top = outputs[0];
+          const isFemale = top.label.toLowerCase().includes('female');
+          actualGender = isFemale ? 'Female' : 'Male';
+          genderConfidence = Number(Math.max(0.5, Math.min(0.99, top.score)).toFixed(3));
+        }
+      }
+    }
+  } catch {
+    // Gracefully keep multi-pass face-api gender prediction if offline or blocked
+  }
 
   const jawPoints = detection.landmarks.getJawOutline();
   const hair = analyzeHairLength(ctx, width, height, box, jawPoints);

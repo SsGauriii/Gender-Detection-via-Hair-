@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { PortraitCanvas } from './PortraitCanvas.tsx';
 import { SAMPLE_PORTRAITS } from '../data/samples.ts';
+import { formatAgeRange, getAgeGroup } from '../lib/ageRange.ts';
 import type { AnalysisResult, EvaluationHistoryItem, SamplePortrait } from '../types.ts';
 
 interface EvaluatorViewProps {
@@ -283,12 +284,13 @@ export function EvaluatorView({
                 <div className="space-y-5">
                   <div className="grid grid-cols-2">
                     <div className="border-r border-[#E4E6E9] pb-3.5 pr-4">
-                      <p className="text-[11px] text-[#71717A]">Detected Age</p>
-                      <p className="mt-1 font-mono text-3xl font-semibold tracking-tight text-[#18181B] tabular-nums">
-                        {activeResult.predictedAge}
+                      <p className="text-[11px] text-[#71717A]">Age Range</p>
+                      <p className="mt-1 font-mono text-2xl font-semibold tracking-tight text-[#18181B] tabular-nums">
+                        {formatAgeRange(activeResult.predictedAge)}
                         <span className="ml-1 text-xs font-normal text-[#71717A]">yrs</span>
                       </p>
                       <p className="mt-1 font-mono text-[11px] text-[#71717A] tabular-nums">
+                        Group {getAgeGroup(activeResult.predictedAge)} ·{' '}
                         {(activeResult.ageConfidence * 100).toFixed(0)}% conf
                       </p>
                     </div>
@@ -493,7 +495,7 @@ export function EvaluatorView({
                     </td>
                     <td className="px-3 py-2.5 text-[#71717A]">{item.source}</td>
                     <td className="px-3 py-2.5 text-right font-mono font-medium text-[#18181B] tabular-nums">
-                      {item.result.predictedAge}
+                      {formatAgeRange(item.result.predictedAge)}
                     </td>
                     <td className="px-3 py-2.5 text-[#3F3F46]">{item.result.hairLength}</td>
                     <td

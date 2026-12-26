@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ScanFace } from 'lucide-react';
+import { formatAgeRange } from '../lib/ageRange.ts';
 import type { AnalysisResult, NormalizedBox } from '../types.ts';
 
 interface PortraitCanvasProps {
@@ -97,7 +98,7 @@ export function PortraitCanvas({
   const faceBox = result?.faceBox ?? null;
   const hairBox = result?.hairBox ?? null;
   const finalLabel = result
-    ? `${result.decision.finalGender} · ${result.predictedAge}y · ${result.hairLength}`
+    ? `${result.decision.finalGender} · ${formatAgeRange(result.predictedAge)}y · ${result.hairLength}`
     : '';
 
   return (
@@ -220,7 +221,7 @@ export function PortraitCanvas({
           {isAnalyzing && (
             <div className="absolute inset-0 flex items-center justify-center bg-[#18181B]/20">
               <div className="border border-white/40 bg-[#18181B]/85 px-4 py-2 text-xs font-medium text-white">
-                Running face detection and multi-task inference...
+                Running face detection & FairFace ViT analysis (first run caches model)...
               </div>
             </div>
           )}
