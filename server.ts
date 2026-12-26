@@ -27,6 +27,9 @@ interface VisionModelPayload {
   hairLength: string;
   hairConfidence: number;
   hairDescription: string;
+  hasFacialHair: boolean;
+  facialHairConfidence: number;
+  facialHairDescription: string;
   actualGender: string;
   genderConfidence: number;
 }
@@ -98,8 +101,11 @@ async function createServer() {
         '6. hairLength: "Long" if the hair visibly extends to or past the jawline/neck/shoulders; "Short" if cropped above the chin/ears.',
         '7. hairConfidence: float between 0 and 1.',
         '8. hairDescription: concise 5-10 word objective description of the hair length and style.',
-        '9. actualGender: best estimate of biological sex/presentation strictly from facial features (ignore hair length when judging facial structure — e.g., jawline, brow ridge, facial hair stubble, Adam’s apple). Return exactly "Male" or "Female".',
-        '10. genderConfidence: float between 0 and 1.',
+        '9. hasFacialHair: true if the person has any visible beard, mustache, goatee, or stubble on the lower face; false if clean-shaven.',
+        '10. facialHairConfidence: float between 0 and 1 indicating confidence in facial hair detection.',
+        '11. facialHairDescription: concise objective note (e.g., "Visible beard stubble along jaw and chin" or "Clean-shaven lower face").',
+        '12. actualGender: best estimate of biological sex/presentation strictly from facial features (ignore hair length when judging facial structure — e.g., jawline, brow ridge, facial hair stubble, Adam’s apple). Return exactly "Male" or "Female".',
+        '13. genderConfidence: float between 0 and 1.',
       ].join('\n');
 
       const interaction = await ai.interactions.create({
@@ -153,6 +159,9 @@ async function createServer() {
               hairLength: { type: 'string', enum: ['Long', 'Short'] },
               hairConfidence: { type: 'number' },
               hairDescription: { type: 'string' },
+              hasFacialHair: { type: 'boolean' },
+              facialHairConfidence: { type: 'number' },
+              facialHairDescription: { type: 'string' },
               actualGender: { type: 'string', enum: ['Male', 'Female'] },
               genderConfidence: { type: 'number' },
             },
@@ -163,6 +172,9 @@ async function createServer() {
               'hairLength',
               'hairConfidence',
               'hairDescription',
+              'hasFacialHair',
+              'facialHairConfidence',
+              'facialHairDescription',
               'actualGender',
               'genderConfidence',
             ],
@@ -179,8 +191,14 @@ async function createServer() {
       const parsed = JSON.parse(rawText) as VisionModelPayload;
       const predictedAge = Math.max(1, Math.min(100, Math.round(Number(parsed.predictedAge) || 25)));
       const hairLength: HairLength = parsed.hairLength === 'Long' ? 'Long' : 'Short';
+      const hasFacialHair = Boolean(parsed.hasFacialHair);
       const actualGender: GenderLabel = parsed.actualGender === 'Female' ? 'Female' : 'Male';
-      const decision = applyConditionalLogic(predictedAge, hairLength, actualGender);
+      const decision = applyConditionalLogic(
+        predictedAge,
+        hairLength,
+        actualGender,
+        hasFacialHair
+      );
 
       res.json({
         faceDetected: Boolean(parsed.faceDetected),
@@ -194,6 +212,14 @@ async function createServer() {
           typeof parsed.hairDescription === 'string' && parsed.hairDescription.trim()
             ? parsed.hairDescription.trim()
             : `${hairLength} hair detected`,
+        hasFacialHair,
+        facialHairConfidence: clampConfidence(parsed.facialHairConfidence),
+        facialHairDescription:
+          typeof parsed.facialHairDescription === 'string' && parsed.facialHairDescription.trim()
+            ? parsed.facialHairDescription.trim()
+            : hasFacialHair
+              ? 'Facial hair detected'
+              : 'Clean-shaven lower face',
         actualGender,
         genderConfidence: clampConfidence(parsed.genderConfidence),
         decision,

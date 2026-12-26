@@ -222,8 +222,8 @@ function analyzeHairLength(
   // 3. Measure hair coverage & vertical continuity in left & right lower flanking corridors
   const scanTop = Math.max(0, Math.floor(earY));
   const scanLowerStart = Math.max(scanTop + 1, Math.floor(midCheekY + fh * 0.04));
-  const scanBottom = Math.min(height - 2, Math.floor(chinY + fh * 0.34));
-  const stepY = Math.max(2, Math.floor((scanBottom - scanTop) / 48));
+  const scanBottom = Math.min(height - 2, Math.floor(chinY + fh * 0.44));
+  const stepY = Math.max(2, Math.floor((scanBottom - scanTop) / 52));
   const stepX = Math.max(2, Math.floor(fw * 0.03));
 
   const analyzeSide = (side: 'left' | 'right') => {
@@ -326,7 +326,7 @@ function analyzeHairLength(
   const hy2Px = Math.min(
     height,
     isLong
-      ? Math.max(leftStats.lowestY, rightStats.lowestY, chinY + fh * 0.28)
+      ? Math.max(leftStats.lowestY, rightStats.lowestY, chinY + fh * 0.34)
       : Math.max(earY + fh * 0.08, fy + fh * 0.42)
   );
 
@@ -346,6 +346,326 @@ function analyzeHairLength(
     hairConfidence,
     hairDescription,
     hairBox,
+  };
+}
+
+interface FacialHairAnalysis {
+  hasFacialHair: boolean;
+  facialHairConfidence: number;
+  facialHairDescription: string;
+}
+
+interface ZoneStats {
+  hpMean: number;
+  lumaMean: number;
+  crMean: number;
+  nonSkinFrac: number;
+  darkFrac: number;
+  count: number;
+}
+
+function getCr(r: number, g: number, b: number): number {
+  return 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+}
+
+function analyzeFacialHair(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  faceBoxPx: { x: number; y: number; width: number; height: number },
+  landmarks: faceapi.FaceLandmarks68
+): FacialHairAnalysis {
+  const imageData = ctx.getImageData(0, 0, width, height);
+  const data = imageData.data;
+
+  const getPixel = (x: number, y: number): RGB => {
+    const cx = Math.max(0, Math.min(width - 1, Math.round(x)));
+    const cy = Math.max(0, Math.min(height - 1, Math.round(y)));
+    const idx = (cy * width + cx) * 4;
+    return [data[idx], data[idx + 1], data[idx + 2]];
+  };
+
+  const getLuma = (x: number, y: number): number => {
+    const [r, g, b] = getPixel(x, y);
+    return luminance(r, g, b);
+  };
+
+  // 3x3 high-pass micro-texture residual (stubble & beard strands spike strongly; smooth shadows stay near 0)
+  const getHighPass = (x: number, y: number): number => {
+    const cx = Math.round(x);
+    const cy = Math.round(y);
+    if (cx <= 1 || cy <= 1 || cx >= width - 2 || cy >= height - 2) return 0;
+    const center = getLuma(cx, cy);
+    const avgNeighbor =
+      (getLuma(cx - 1, cy - 1) +
+        getLuma(cx, cy - 1) +
+        getLuma(cx + 1, cy - 1) +
+        getLuma(cx - 1, cy) +
+        getLuma(cx + 1, cy) +
+        getLuma(cx - 1, cy + 1) +
+        getLuma(cx, cy + 1) +
+        getLuma(cx + 1, cy + 1)) /
+      8;
+    return Math.abs(center - avgNeighbor);
+  };
+
+  const jaw = landmarks.getJawOutline();
+  const nose = landmarks.getNose();
+  const mouth = landmarks.getMouth();
+  const leftEye = landmarks.getLeftEye();
+  const rightEye = landmarks.getRightEye();
+
+  if (jaw.length < 17 || nose.length < 9 || mouth.length < 12) {
+    return {
+      hasFacialHair: false,
+      facialHairConfidence: 0.5,
+      facialHairDescription: 'Insufficient landmarks for facial hair scan',
+    };
+  }
+
+  const fw = faceBoxPx.width;
+  const fh = faceBoxPx.height;
+
+  const leftEyeBottomY = Math.max(...leftEye.map((p) => p.y));
+  const rightEyeBottomY = Math.max(...rightEye.map((p) => p.y));
+  const noseTipY = nose[3].y;
+  const noseBottomY = Math.max(nose[4].y, nose[6].y, nose[8].y);
+  const noseLeftX = nose[4].x;
+  const noseRightX = nose[8].x;
+
+  const mouthLeftX = mouth[0].x;
+  const mouthRightX = mouth[6].x;
+  const mouthW = Math.max(12, mouthRightX - mouthLeftX);
+  const upperLipTopY = Math.min(mouth[2].y, mouth[3].y, mouth[4].y);
+  const lowerLipBottomY = Math.max(mouth[8].y, mouth[9].y, mouth[10].y);
+  const chinTipY = jaw[8].y;
+
+  // 1. Sample self-normalized reference smooth skin from upper cheeks (below eyes, above beard line)
+  const refPixels: RGB[] = [];
+  const refHPs: number[] = [];
+  const refLumas: number[] = [];
+  const refCrs: number[] = [];
+
+  const sampleRefRect = (x1: number, y1: number, x2: number, y2: number) => {
+    const sx1 = Math.max(2, Math.floor(Math.min(x1, x2)));
+    const sx2 = Math.min(width - 3, Math.ceil(Math.max(x1, x2)));
+    const sy1 = Math.max(2, Math.floor(Math.min(y1, y2)));
+    const sy2 = Math.min(height - 3, Math.ceil(Math.max(y1, y2)));
+    const step = Math.max(1, Math.floor(Math.min(sx2 - sx1, sy2 - sy1) / 10));
+    for (let y = sy1; y <= sy2; y += step) {
+      for (let x = sx1; x <= sx2; x += step) {
+        const p = getPixel(x, y);
+        refPixels.push(p);
+        refHPs.push(getHighPass(x, y));
+        refLumas.push(luminance(p[0], p[1], p[2]));
+        refCrs.push(getCr(p[0], p[1], p[2]));
+      }
+    }
+  };
+
+  // Left & right upper cheek pads
+  sampleRefRect(
+    jaw[1].x + fw * 0.08,
+    leftEyeBottomY + fh * 0.06,
+    noseLeftX - fw * 0.05,
+    noseTipY
+  );
+  sampleRefRect(
+    noseRightX + fw * 0.05,
+    rightEyeBottomY + fh * 0.06,
+    jaw[15].x - fw * 0.08,
+    noseTipY
+  );
+
+  // Fallback to forehead center if cheeks were tiny
+  if (refPixels.length < 18) {
+    sampleRefRect(
+      faceBoxPx.x + fw * 0.28,
+      faceBoxPx.y + fh * 0.06,
+      faceBoxPx.x + fw * 0.72,
+      faceBoxPx.y + fh * 0.20
+    );
+  }
+
+  if (refPixels.length === 0) {
+    return {
+      hasFacialHair: false,
+      facialHairConfidence: 0.5,
+      facialHairDescription: 'No smooth skin baseline available',
+    };
+  }
+
+  const refSkin = medianRGB(refPixels);
+  const refLuma = [...refLumas].sort((a, b) => a - b)[Math.floor(refLumas.length / 2)];
+  const refCr = [...refCrs].sort((a, b) => a - b)[Math.floor(refCrs.length / 2)];
+  const refHP = Math.max(
+    1.8,
+    [...refHPs].sort((a, b) => a - b)[Math.floor(refHPs.length / 2)] * 1.15
+  );
+
+  const measurePoints = (points: Array<[number, number]>): ZoneStats => {
+    let hpSum = 0;
+    let lumaSum = 0;
+    let crSum = 0;
+    let nonSkin = 0;
+    let dark = 0;
+    let count = 0;
+
+    for (const [rawX, rawY] of points) {
+      const x = Math.round(rawX);
+      const y = Math.round(rawY);
+      if (x < 2 || y < 2 || x >= width - 2 || y >= height - 2) continue;
+      const p = getPixel(x, y);
+      const l = luminance(p[0], p[1], p[2]);
+      const cr = getCr(p[0], p[1], p[2]);
+      const hp = getHighPass(x, y);
+      const dSkin = rgbDist(p, refSkin);
+
+      hpSum += hp;
+      lumaSum += l;
+      crSum += cr;
+      // Beard pixels either deviate strongly in RGB from smooth cheek skin OR lose skin redness (gray/black/brown)
+      if (dSkin > 34 || cr < refCr - 6.5) nonSkin++;
+      if (l < refLuma - 20) dark++;
+      count++;
+    }
+
+    if (count === 0) {
+      return { hpMean: 0, lumaMean: refLuma, crMean: refCr, nonSkinFrac: 0, darkFrac: 0, count: 0 };
+    }
+    return {
+      hpMean: hpSum / count,
+      lumaMean: lumaSum / count,
+      crMean: crSum / count,
+      nonSkinFrac: nonSkin / count,
+      darkFrac: dark / count,
+      count,
+    };
+  };
+
+  const buildRectGrid = (
+    x1: number,
+    y1: number,
+    x2: number,
+    y2: number,
+    maxCols = 16,
+    maxRows = 10
+  ): Array<[number, number]> => {
+    const lx = Math.min(x1, x2);
+    const rx = Math.max(x1, x2);
+    const ty = Math.min(y1, y2);
+    const by = Math.max(y1, y2);
+    const stepX = Math.max(1, (rx - lx) / maxCols);
+    const stepY = Math.max(1, (by - ty) / maxRows);
+    const pts: Array<[number, number]> = [];
+    for (let y = ty; y <= by; y += stepY) {
+      for (let x = lx; x <= rx; x += stepX) {
+        pts.push([x, y]);
+      }
+    }
+    return pts;
+  };
+
+  // Zone A: Mustache / philtrum band between nose base and top lip
+  const philtrumGap = Math.max(4, upperLipTopY - noseBottomY);
+  const mustachePts = buildRectGrid(
+    mouthLeftX + mouthW * 0.04,
+    noseBottomY + philtrumGap * 0.14,
+    mouthRightX - mouthW * 0.04,
+    upperLipTopY - philtrumGap * 0.16,
+    18,
+    7
+  );
+  const mustache = measurePoints(mustachePts);
+
+  // Zone B: Chin / soul-patch band below lower lip
+  const chinGap = Math.max(6, chinTipY - lowerLipBottomY);
+  const chinPts = buildRectGrid(
+    mouthLeftX + mouthW * 0.08,
+    lowerLipBottomY + chinGap * 0.18,
+    mouthRightX - mouthW * 0.08,
+    chinTipY - chinGap * 0.08,
+    18,
+    10
+  );
+  const chin = measurePoints(chinPts);
+
+  // Zone C: Lower jawline contour (inward from jaw[3..6] and jaw[10..13] to avoid background/hair)
+  const jawPts: Array<[number, number]> = [];
+  const sampleJawIndices = (indices: number[], dir: 1 | -1) => {
+    for (const i of indices) {
+      const p = jaw[i];
+      const next = jaw[i + (i < 8 ? 1 : -1)];
+      for (let t = 0; t <= 0.75; t += 0.25) {
+        const bx = p.x + (next.x - p.x) * t;
+        const by = p.y + (next.y - p.y) * t;
+        for (const inward of [0.06, 0.10, 0.14, 0.18]) {
+          jawPts.push([bx + dir * fw * inward, by - fh * 0.025]);
+        }
+      }
+    }
+  };
+  sampleJawIndices([3, 4, 5, 6], 1);
+  sampleJawIndices([10, 11, 12, 13], -1);
+  const jawBand = measurePoints(jawPts);
+
+  // Compute per-zone facial hair score combining high-pass stubble texture, skin deviation, and darkening
+  const scoreZone = (z: ZoneStats): number => {
+    if (z.count < 12) return 0;
+    const hpRatio = z.hpMean / refHP;
+    const lumaDrop = Math.max(0, refLuma - z.lumaMean);
+    const crDrop = Math.max(0, refCr - z.crMean);
+
+    // Texture excess works for BOTH dark beards, stubble, AND silver/gray beards!
+    const texScore = Math.max(0, Math.min(1, (hpRatio - 1.35) / 1.55));
+    const chromaScore = Math.max(0, Math.min(1, (z.nonSkinFrac - 0.18) / 0.55));
+    const darkScore = Math.max(
+      0,
+      Math.min(1, (lumaDrop - 12) / 36) * 0.65 + Math.min(1, z.darkFrac / 0.55) * 0.35
+    );
+    const desatScore = Math.max(0, Math.min(1, (crDrop - 3.0) / 10.0));
+
+    // Guard smooth shadows: if texture ratio is very low (< 1.25), discount darkness heavily
+    const shadowDiscount = hpRatio < 1.25 ? 0.35 : hpRatio < 1.45 ? 0.7 : 1.0;
+
+    return Math.min(
+      1,
+      (texScore * 0.44 + chromaScore * 0.24 + darkScore * 0.20 + desatScore * 0.12) *
+        shadowDiscount
+    );
+  };
+
+  const mustacheScore = scoreZone(mustache);
+  const chinScore = scoreZone(chin);
+  const jawScore = scoreZone(jawBand);
+
+  const zoneScores = [mustacheScore, chinScore, jawScore].sort((a, b) => b - a);
+  const avgTopTwo = (zoneScores[0] + zoneScores[1]) / 2;
+  const combinedScore = avgTopTwo * 0.72 + zoneScores[2] * 0.28;
+
+  const hasFacialHair =
+    combinedScore >= 0.33 || (zoneScores[0] >= 0.56 && zoneScores[1] >= 0.26);
+
+  const margin = Math.abs(combinedScore - 0.33);
+  const facialHairConfidence = Number(
+    Math.max(0.58, Math.min(0.96, 0.60 + margin * 1.1)).toFixed(3)
+  );
+
+  let facialHairDescription = 'Clean-shaven lower face (no beard or stubble detected)';
+  if (hasFacialHair) {
+    const style =
+      combinedScore >= 0.62
+        ? 'Full beard / thick mustache'
+        : mustacheScore > jawScore && mustacheScore > chinScore
+          ? 'Visible mustache / upper-lip stubble'
+          : 'Visible beard stubble along jaw and chin';
+    facialHairDescription = `${style} (${Math.round(combinedScore * 100)}% index)`;
+  }
+
+  return {
+    hasFacialHair,
+    facialHairConfidence,
+    facialHairDescription,
   };
 }
 
@@ -422,7 +742,13 @@ export async function analyzePortraitInBrowser(imageUrl: string): Promise<Analys
 
   const jawPoints = detection.landmarks.getJawOutline();
   const hair = analyzeHairLength(ctx, width, height, box, jawPoints);
-  const decision = applyConditionalLogic(predictedAge, hair.hairLength, actualGender);
+  const facialHair = analyzeFacialHair(ctx, width, height, box, detection.landmarks);
+  const decision = applyConditionalLogic(
+    predictedAge,
+    hair.hairLength,
+    actualGender,
+    facialHair.hasFacialHair
+  );
 
   return {
     faceDetected: true,
@@ -433,6 +759,9 @@ export async function analyzePortraitInBrowser(imageUrl: string): Promise<Analys
     hairLength: hair.hairLength,
     hairConfidence: hair.hairConfidence,
     hairDescription: hair.hairDescription,
+    hasFacialHair: facialHair.hasFacialHair,
+    facialHairConfidence: facialHair.facialHairConfidence,
+    facialHairDescription: facialHair.facialHairDescription,
     actualGender,
     genderConfidence,
     decision,

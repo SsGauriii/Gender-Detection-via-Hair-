@@ -144,7 +144,8 @@ export default function App() {
         const decision = applyConditionalLogic(
           sp.predictedAge,
           sp.hairLength,
-          sp.actualGender
+          sp.actualGender,
+          sp.hasFacialHair
         );
         const result: AnalysisResult = {
           faceDetected: true,
@@ -155,6 +156,9 @@ export default function App() {
           hairLength: sp.hairLength,
           hairConfidence: 0.96,
           hairDescription: sp.hairDescription,
+          hasFacialHair: sp.hasFacialHair,
+          facialHairConfidence: sp.facialHairConfidence,
+          facialHairDescription: sp.facialHairDescription,
           actualGender: sp.actualGender,
           genderConfidence: 0.95,
           decision,
@@ -254,8 +258,10 @@ export default function App() {
               Long Hair Identification
             </h1>
             <p className="max-w-2xl text-xs leading-relaxed text-[#71717A]">
-              Detects faces, estimates age, hair length, and biological gender, then overrides
-              gender strictly by hair length only for ages{' '}
+              Detects faces, estimates age, hair length, facial hair, and biological gender.
+              Visible facial hair always classifies as{' '}
+              <span className="font-medium text-[#18181B]">Male</span>; otherwise, hair length
+              overrides gender only for ages{' '}
               <span className="font-mono text-[#18181B] tabular-nums">20–30</span> inclusive.
             </p>
           </div>

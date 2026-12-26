@@ -263,26 +263,30 @@ export function EvaluatorView({
               </div>
 
               {!activeResult ? (
-                <div className="grid grid-cols-3 divide-x divide-[#F0F1F3] py-4">
-                  <div className="pr-3">
+                <div className="grid grid-cols-2 gap-x-4 gap-y-4 py-3">
+                  <div className="border-r border-[#F0F1F3] pr-3">
                     <p className="text-[11px] text-[#71717A]">Detected Age</p>
                     <p className="mt-1 font-mono text-2xl font-semibold text-[#D4D7DC] tabular-nums">
                       —
                     </p>
                   </div>
-                  <div className="px-3">
+                  <div className="pl-1">
                     <p className="text-[11px] text-[#71717A]">Hair Length</p>
                     <p className="mt-1 font-mono text-2xl font-semibold text-[#D4D7DC]">—</p>
                   </div>
-                  <div className="pl-3">
+                  <div className="border-r border-t border-[#F0F1F3] pr-3 pt-3">
+                    <p className="text-[11px] text-[#71717A]">Facial Hair</p>
+                    <p className="mt-1 font-mono text-2xl font-semibold text-[#D4D7DC]">—</p>
+                  </div>
+                  <div className="border-t border-[#F0F1F3] pl-1 pt-3">
                     <p className="text-[11px] text-[#71717A]">Actual Gender</p>
                     <p className="mt-1 font-mono text-2xl font-semibold text-[#D4D7DC]">—</p>
                   </div>
                 </div>
               ) : (
                 <div className="space-y-5">
-                  <div className="grid grid-cols-3 divide-x divide-[#E4E6E9]">
-                    <div className="pr-3">
+                  <div className="grid grid-cols-2">
+                    <div className="border-r border-[#E4E6E9] pb-3.5 pr-4">
                       <p className="text-[11px] text-[#71717A]">Detected Age</p>
                       <p className="mt-1 font-mono text-3xl font-semibold tracking-tight text-[#18181B] tabular-nums">
                         {activeResult.predictedAge}
@@ -292,7 +296,7 @@ export function EvaluatorView({
                         {(activeResult.ageConfidence * 100).toFixed(0)}% conf
                       </p>
                     </div>
-                    <div className="px-3">
+                    <div className="pb-3.5 pl-4">
                       <p className="text-[11px] text-[#71717A]">Hair Length</p>
                       <p className="mt-1 text-2xl font-semibold tracking-tight text-[#18181B]">
                         {activeResult.hairLength}
@@ -301,7 +305,20 @@ export function EvaluatorView({
                         {(activeResult.hairConfidence * 100).toFixed(0)}% conf
                       </p>
                     </div>
-                    <div className="pl-3">
+                    <div className="border-r border-t border-[#E4E6E9] pr-4 pt-3.5">
+                      <p className="text-[11px] text-[#71717A]">Facial Hair</p>
+                      <p
+                        className={`mt-1 text-2xl font-semibold tracking-tight ${
+                          activeResult.hasFacialHair ? 'text-[#2F6652]' : 'text-[#18181B]'
+                        }`}
+                      >
+                        {activeResult.hasFacialHair ? 'Detected' : 'None'}
+                      </p>
+                      <p className="mt-1 font-mono text-[11px] text-[#71717A] tabular-nums">
+                        {(activeResult.facialHairConfidence * 100).toFixed(0)}% conf
+                      </p>
+                    </div>
+                    <div className="border-t border-[#E4E6E9] pl-4 pt-3.5">
                       <p className="text-[11px] text-[#71717A]">Actual Gender</p>
                       <p className="mt-1 text-2xl font-semibold tracking-tight text-[#18181B]">
                         {activeResult.actualGender}
@@ -311,6 +328,10 @@ export function EvaluatorView({
                       </p>
                     </div>
                   </div>
+                  <p className="border-t border-[#F0F1F3] pt-3 text-[11px] leading-relaxed text-[#71717A]">
+                    <span className="font-medium text-[#3F3F46]">Lower-face scan:</span>{' '}
+                    {activeResult.facialHairDescription}
+                  </p>
 
                   {/* Inclusive 20-30 Age Range Scale */}
                   <div className="border-t border-[#F0F1F3] pt-4">
@@ -337,10 +358,12 @@ export function EvaluatorView({
                 <div className="space-y-2 py-4 text-xs text-[#71717A]">
                   <p className="font-medium text-[#3F3F46]">Decision rule summary</p>
                   <p className="leading-relaxed">
-                    When predicted age is between <span className="font-mono tabular-nums">20</span>{' '}
-                    and <span className="font-mono tabular-nums">30</span> inclusive, biological
-                    gender is overridden strictly by hair length (Long → Female, Short → Male).
-                    Outside this window, hair length is ignored completely.
+                    If facial hair (beard, mustache, or stubble) is detected, the output is always{' '}
+                    <span className="font-medium text-[#18181B]">Male</span>—even for ages{' '}
+                    <span className="font-mono tabular-nums">20–30</span> with long hair.
+                    Otherwise, ages <span className="font-mono tabular-nums">20–30</span> use hair
+                    length (Long → Female, Short → Male), and ages outside that window return actual
+                    gender.
                   </p>
                 </div>
               ) : (
@@ -353,7 +376,12 @@ export function EvaluatorView({
                       </p>
                     </div>
                     <div className="text-right">
-                      {activeResult.decision.overrideApplied ? (
+                      {activeResult.decision.facialHairConfirmed ? (
+                        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2F6652]">
+                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                          <span>Confirmed by facial hair</span>
+                        </div>
+                      ) : activeResult.decision.overrideApplied ? (
                         <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#855A1F]">
                           <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                           <span>
@@ -401,9 +429,11 @@ export function EvaluatorView({
                     </span>
                     <span aria-hidden="true">·</span>
                     <span>
-                      {activeResult.decision.genderFlipped
-                        ? 'Flipped by hair length'
-                        : 'Unchanged'}
+                      {activeResult.decision.facialHairConfirmed
+                        ? 'Facial hair blocked long-hair override'
+                        : activeResult.decision.genderFlipped
+                          ? 'Flipped by hair length'
+                          : 'Unchanged'}
                     </span>
                   </div>
                 </div>
@@ -448,6 +478,7 @@ export function EvaluatorView({
                   <th className="px-3 py-2.5">Source</th>
                   <th className="px-3 py-2.5 text-right">Age</th>
                   <th className="px-3 py-2.5">Hair Length</th>
+                  <th className="px-3 py-2.5">Facial Hair</th>
                   <th className="px-3 py-2.5">Actual</th>
                   <th className="px-3 py-2.5">Rule Triggered</th>
                   <th className="px-3 py-2.5">Final Output</th>
@@ -479,20 +510,31 @@ export function EvaluatorView({
                       {item.result.predictedAge}
                     </td>
                     <td className="px-3 py-2.5 text-[#3F3F46]">{item.result.hairLength}</td>
+                    <td
+                      className={`px-3 py-2.5 font-medium ${
+                        item.result.hasFacialHair ? 'text-[#2F6652]' : 'text-[#71717A]'
+                      }`}
+                    >
+                      {item.result.hasFacialHair ? 'Detected' : 'None'}
+                    </td>
                     <td className="px-3 py-2.5 text-[#3F3F46]">{item.result.actualGender}</td>
                     <td className="px-3 py-2.5">
                       <span
                         className={
-                          item.result.decision.overrideApplied
-                            ? 'font-medium text-[#855A1F]'
-                            : 'font-medium text-[#2F6652]'
+                          item.result.decision.facialHairConfirmed
+                            ? 'font-medium text-[#2F6652]'
+                            : item.result.decision.overrideApplied
+                              ? 'font-medium text-[#855A1F]'
+                              : 'font-medium text-[#2F6652]'
                         }
                       >
-                        {item.result.decision.overrideApplied
-                          ? item.result.decision.genderFlipped
-                            ? 'Override (Flipped)'
-                            : 'Override (Matched)'
-                          : 'Passthrough'}
+                        {item.result.decision.facialHairConfirmed
+                          ? 'Facial hair → Male'
+                          : item.result.decision.overrideApplied
+                            ? item.result.decision.genderFlipped
+                              ? 'Override (Flipped)'
+                              : 'Override (Matched)'
+                            : 'Passthrough'}
                       </span>
                     </td>
                     <td className="px-3 py-2.5 font-semibold text-[#18181B]">

@@ -9,6 +9,7 @@ export interface NormalizedBox {
 }
 
 export type RuleId =
+  | 'FACIAL_HAIR_MALE'
   | 'OVERRIDE_LONG_TO_FEMALE'
   | 'OVERRIDE_SHORT_TO_MALE'
   | 'PASSTHROUGH_BELOW_20'
@@ -18,6 +19,7 @@ export interface ConditionalDecision {
   inTargetAgeRange: boolean;
   overrideApplied: boolean;
   genderFlipped: boolean;
+  facialHairConfirmed: boolean;
   finalGender: GenderLabel;
   ruleId: RuleId;
   ruleLabel: string;
@@ -35,6 +37,9 @@ export interface AnalysisResult {
   hairLength: HairLength;
   hairConfidence: number;
   hairDescription: string;
+  hasFacialHair: boolean;
+  facialHairConfidence: number;
+  facialHairDescription: string;
   actualGender: GenderLabel;
   genderConfidence: number;
   decision: ConditionalDecision;
@@ -61,6 +66,9 @@ export interface SamplePortrait {
     predictedAge: number;
     hairLength: HairLength;
     hairDescription: string;
+    hasFacialHair: boolean;
+    facialHairConfidence: number;
+    facialHairDescription: string;
     actualGender: GenderLabel;
     faceBox: NormalizedBox;
     hairBox: NormalizedBox;
