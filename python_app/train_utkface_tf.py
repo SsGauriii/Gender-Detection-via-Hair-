@@ -148,23 +148,40 @@ def build_multitask_model(age_mode: str = "regression") -> tf.keras.Model:
     return model
 
 
-def predict_portrait(model: tf.keras.Model, image_path: str, age_mode: str = "regression") -> dict:
-    """Run inference on a tightly cropped face image and format age as a range."""
+def final_gender(p_female: float, has_beard: bool) -> str:
+    """Apply beard check and 80%/20% confidence gate; return Uncertain in the middle."""
+    if has_beard:
+        return "Male"
+    if p_female >= 0.8:
+        return "Female"
+    if p_female <= 0.2:
+        return "Male"
+    return "Uncertain"
+
+
+def predict_portrait(
+    model: tf.keras.Model,
+    image_path: str,
+    age_mode: str = "regression",
+    has_beard: bool = False,
+) -> dict:
+    """Run inference on a tightly cropped face image (NOT a hair-inclusive ROI) and format age as a range."""
     raw = tf.io.read_file(image_path)
     img = tf.image.decode_image(raw, channels=3, expand_animations=False)
     img = tf.image.resize(img, IMG_SIZE)
     batch = tf.expand_dims(tf.cast(img, tf.float32), axis=0)
 
     gender_pred, age_pred = model.predict(batch, verbose=0)
-    female_prob = float(gender_pred[0][0])
-    gender_label = "Female" if female_prob >= 0.5 else "Male"
-    gender_conf = female_prob if gender_label == "Female" else 1.0 - female_prob
+    p_female = float(gender_pred[0][0])
+    raw_label = "Female" if p_female >= 0.5 else "Male"
+    predicted_label = final_gender(p_female, has_beard)
 
     if age_mode == "group":
         idx = int(np.argmax(age_pred[0]))
         return {
-            "gender": gender_label,
-            "gender_confidence": round(gender_conf, 3),
+            "predicted_gender": raw_label,
+            "final_gender": predicted_label,
+            "p_female": round(p_female, 3),
             "age_group": AGE_GROUPS[idx],
             "age_group_confidence": round(float(age_pred[0][idx]), 3),
         }
@@ -173,8 +190,9 @@ def predict_portrait(model: tf.keras.Model, image_path: str, age_mode: str = "re
     low = max(1, int(round(est_age - 3)))
     high = min(100, int(round(est_age + 3)))
     return {
-        "gender": gender_label,
-        "gender_confidence": round(gender_conf, 3),
+        "predicted_gender": raw_label,
+        "final_gender": predicted_label,
+        "p_female": round(p_female, 3),
         "predicted_age": int(round(est_age)),
         "age_range": f"{low}-{high}",
         "age_group": AGE_GROUPS[age_to_group_index(int(round(est_age)))],

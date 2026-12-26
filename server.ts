@@ -193,11 +193,13 @@ async function createServer() {
       const hairLength: HairLength = parsed.hairLength === 'Long' ? 'Long' : 'Short';
       const hasFacialHair = Boolean(parsed.hasFacialHair);
       const actualGender: GenderLabel = parsed.actualGender === 'Female' ? 'Female' : 'Male';
+      const genderConfidence = clampConfidence(parsed.genderConfidence);
       const decision = applyConditionalLogic(
         predictedAge,
         hairLength,
         actualGender,
-        hasFacialHair
+        hasFacialHair,
+        genderConfidence
       );
 
       res.json({
@@ -221,7 +223,8 @@ async function createServer() {
               ? 'Facial hair detected'
               : 'Clean-shaven lower face',
         actualGender,
-        genderConfidence: clampConfidence(parsed.genderConfidence),
+        genderConfidence,
+        modelName: 'Gemini Vision (server /api/analyze)',
         decision,
         latencyMs: Date.now() - startTime,
       });

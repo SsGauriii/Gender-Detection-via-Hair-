@@ -12,12 +12,14 @@ interface PortraitCanvasProps {
   showHairBox: boolean;
 }
 
-function HairCropPreview({
+function CropPreview({
   imageUrl,
   box,
+  label,
 }: {
   imageUrl: string;
   box: NormalizedBox | null;
+  label: string;
 }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -62,8 +64,8 @@ function HairCropPreview({
       ref={canvasRef}
       width={112}
       height={112}
-      className="h-16 w-16 shrink-0 border border-[#D4D7DC] bg-[#E4E6E9] object-cover"
-      aria-label="Cropped hair-inclusive region sent to neural network"
+      className="h-14 w-14 shrink-0 border border-[#D4D7DC] bg-[#E4E6E9] object-cover"
+      aria-label={label}
     />
   );
 }
@@ -228,28 +230,49 @@ export function PortraitCanvas({
         </div>
       </div>
 
-      {/* Model Input Crop Preview Strip */}
+      {/* Dual Separate Crop Preview Strip (Face Crop vs Hair ROI) */}
       {result && !isAnalyzing && (
-        <div className="flex items-center gap-3.5 border border-[#E4E6E9] bg-white p-3">
-          <HairCropPreview imageUrl={imageUrl} box={hairBox ?? faceBox} />
-          <div className="min-w-0 flex-1 space-y-1">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
-              <span className="font-semibold text-[#18181B]">224 × 224 CNN Input Crop</span>
-              <span aria-hidden="true" className="text-[#D4D7DC]">
-                ·
-              </span>
-              <span className="font-mono text-[11px] text-[#52525B] tabular-nums">
-                {result.faceDetected ? 'Asymmetric hair-inclusive ROI' : 'Full frame fallback'}
-              </span>
+        <div className="space-y-3 border border-[#E4E6E9] bg-white p-3.5">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="flex items-center gap-2.5">
+              <CropPreview
+                imageUrl={imageUrl}
+                box={faceBox}
+                label="Tight 224x224 face crop sent to gender and age model"
+              />
+              <div className="min-w-0">
+                <p className="text-xs font-semibold text-[#18181B]">Face Crop (224×224)</p>
+                <p className="text-[11px] leading-snug text-[#71717A]">
+                  Tight box → Gender &amp; Age only
+                </p>
+              </div>
             </div>
-            <p className="text-xs leading-relaxed text-[#71717A]">
-              {result.hairDescription}. Asymmetric bottom padding preserves hair extending below
-              the jawline and shoulders before entering the MobileNetV2 / ResNet50 backbone.
+            <div className="flex items-center gap-2.5">
+              <CropPreview
+                imageUrl={imageUrl}
+                box={hairBox ?? faceBox}
+                label="Wide 224x224 hair ROI crop used only for hair length"
+              />
+              <div className="min-w-0">
+                <p className="text-xs font-semibold text-[#18181B]">Hair ROI (224×224)</p>
+                <p className="text-[11px] leading-snug text-[#71717A]">
+                  Wide box → Hair length only
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-1 border-t border-[#F0F1F3] pt-2.5">
+            <p className="text-[11px] leading-relaxed text-[#71717A]">
+              {result.hairDescription}.{' '}
+              {result.modelName && (
+                <span className="font-mono text-[#3F3F46]">Model: {result.modelName}</span>
+              )}
             </p>
             {faceBox && (
               <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 font-mono text-[11px] text-[#71717A] tabular-nums">
                 <span>
-                  Face box: [{faceBox.xmin}, {faceBox.ymin}, {faceBox.xmax}, {faceBox.ymax}]
+                  Face: [{faceBox.xmin}, {faceBox.ymin}, {faceBox.xmax}, {faceBox.ymax}]
                 </span>
                 {hairBox && (
                   <>
@@ -257,7 +280,7 @@ export function PortraitCanvas({
                       /
                     </span>
                     <span>
-                      Hair ROI: [{hairBox.xmin}, {hairBox.ymin}, {hairBox.xmax}, {hairBox.ymax}]
+                      Hair: [{hairBox.xmin}, {hairBox.ymin}, {hairBox.xmax}, {hairBox.ymax}]
                     </span>
                   </>
                 )}

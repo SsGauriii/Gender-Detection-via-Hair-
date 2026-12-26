@@ -1,5 +1,6 @@
 export type HairLength = 'Long' | 'Short';
 export type GenderLabel = 'Male' | 'Female';
+export type FinalGenderLabel = 'Male' | 'Female' | 'Uncertain';
 
 export interface NormalizedBox {
   ymin: number; // 0-1000
@@ -10,6 +11,7 @@ export interface NormalizedBox {
 
 export type RuleId =
   | 'FACIAL_HAIR_MALE'
+  | 'LOW_CONFIDENCE_UNCERTAIN'
   | 'ACTUAL_GENDER_PASSTHROUGH'
   | 'OVERRIDE_LONG_TO_FEMALE'
   | 'OVERRIDE_SHORT_TO_MALE'
@@ -21,7 +23,8 @@ export interface ConditionalDecision {
   overrideApplied: boolean;
   genderFlipped: boolean;
   facialHairConfirmed: boolean;
-  finalGender: GenderLabel;
+  isUncertain: boolean;
+  finalGender: FinalGenderLabel;
   ruleId: RuleId;
   ruleLabel: string;
   ruleExpression: string;
@@ -43,6 +46,7 @@ export interface AnalysisResult {
   facialHairDescription: string;
   actualGender: GenderLabel;
   genderConfidence: number;
+  modelName?: string;
   decision: ConditionalDecision;
   latencyMs: number;
 }

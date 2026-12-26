@@ -141,11 +141,13 @@ export default function App() {
 
       if (IS_STATIC_PAGES) {
         const sp = sample.staticPreview;
+        const genderConfidence = 0.95;
         const decision = applyConditionalLogic(
           sp.predictedAge,
           sp.hairLength,
           sp.actualGender,
-          sp.hasFacialHair
+          sp.hasFacialHair,
+          genderConfidence
         );
         const result: AnalysisResult = {
           faceDetected: true,
@@ -160,7 +162,8 @@ export default function App() {
           facialHairConfidence: sp.facialHairConfidence,
           facialHairDescription: sp.facialHairDescription,
           actualGender: sp.actualGender,
-          genderConfidence: 0.95,
+          genderConfidence,
+          modelName: 'Static sample reference',
           decision,
           latencyMs: 18,
         };
@@ -258,10 +261,12 @@ export default function App() {
               Long Hair Identification
             </h1>
             <p className="max-w-2xl text-xs leading-relaxed text-[#71717A]">
-              Estimates age, hair length, facial hair, and actual gender from facial structure.
-              Hair length and age never override gender—visible facial hair confirms{' '}
-              <span className="font-medium text-[#18181B]">Male</span>, and clean-shaven faces
-              use the facial-feature prediction directly.
+              Uses a tight <span className="font-medium text-[#18181B]">face crop</span> for
+              predicted gender and age range, and a separate wide{' '}
+              <span className="font-medium text-[#18181B]">hair ROI</span> for hair length.
+              Facial hair confirms <span className="font-medium text-[#18181B]">Male</span>;
+              predictions below <span className="font-mono text-[#18181B]">80%</span> return{' '}
+              <span className="font-medium text-[#855A1F]">Uncertain</span>.
             </p>
           </div>
           <div className="flex items-center gap-2 text-xs text-[#71717A]">

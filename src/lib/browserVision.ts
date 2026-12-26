@@ -816,43 +816,44 @@ export async function analyzePortraitInBrowser(imageUrl: string): Promise<Analys
     xmax: Math.max(1, Math.min(1000, Math.round(((box.x + box.width) / width) * 1000))),
   };
 
-  const rawMaleProb = (
-    gender: string,
-    prob: number
-  ): number => (gender === 'male' ? prob : 1 - prob);
+  // 1. Build TIGHT face_crop strictly for gender + age (excludes ponytail/hair behind head)
+  const cropPadX = box.width * 0.02;
+  const cropPadY = box.height * 0.02;
+  const fx1 = Math.max(0, Math.floor(box.x - cropPadX));
+  const fy1 = Math.max(0, Math.floor(box.y - cropPadY));
+  const fx2 = Math.min(width, Math.ceil(box.x + box.width + cropPadX));
+  const fy2 = Math.min(height, Math.ceil(box.y + box.height + cropPadY));
+  const fcw = Math.max(32, fx2 - fx1);
+  const fch = Math.max(32, fy2 - fy1);
+
+  const faceCropCanvas = document.createElement('canvas');
+  faceCropCanvas.width = 224;
+  faceCropCanvas.height = 224;
+  const faceCropCtx = faceCropCanvas.getContext('2d');
+  if (faceCropCtx) {
+    faceCropCtx.drawImage(canvas, fx1, fy1, fcw, fch, 0, 0, 224, 224);
+  }
+
+  const rawMaleProb = (gender: string, prob: number): number =>
+    gender === 'male' ? prob : 1 - prob;
 
   const maleProbs: number[] = [rawMaleProb(detection.gender, detection.genderProbability)];
   const ageEstimates: number[] = [detection.age];
 
-  // Multi-pass test-time augmentation (padded crop + horizontally mirrored crop) stabilizes side-profile & B&W lighting
+  // Fallback multi-pass TTA on tight face_crop (original + horizontally mirrored)
   try {
-    const padX = box.width * 0.22;
-    const padY = box.height * 0.22;
-    const cx1 = Math.max(0, Math.floor(box.x - padX));
-    const cy1 = Math.max(0, Math.floor(box.y - padY));
-    const cx2 = Math.min(width, Math.ceil(box.x + box.width + padX));
-    const cy2 = Math.min(height, Math.ceil(box.y + box.height + padY));
-    const cw = Math.max(32, cx2 - cx1);
-    const ch = Math.max(32, cy2 - cy1);
-
-    const cropCanvas = document.createElement('canvas');
-    cropCanvas.width = cw;
-    cropCanvas.height = ch;
-    const cropCtx = cropCanvas.getContext('2d');
-
     const flipCanvas = document.createElement('canvas');
-    flipCanvas.width = cw;
-    flipCanvas.height = ch;
+    flipCanvas.width = 224;
+    flipCanvas.height = 224;
     const flipCtx = flipCanvas.getContext('2d');
 
-    if (cropCtx && flipCtx) {
-      cropCtx.drawImage(canvas, cx1, cy1, cw, ch, 0, 0, cw, ch);
-      flipCtx.translate(cw, 0);
+    if (faceCropCtx && flipCtx) {
+      flipCtx.translate(224, 0);
       flipCtx.scale(-1, 1);
-      flipCtx.drawImage(cropCanvas, 0, 0);
+      flipCtx.drawImage(faceCropCanvas, 0, 0);
 
       const [cropPred, flipPred] = await Promise.all([
-        faceapi.nets.ageGenderNet.predictAgeAndGender(cropCanvas),
+        faceapi.nets.ageGenderNet.predictAgeAndGender(faceCropCanvas),
         faceapi.nets.ageGenderNet.predictAgeAndGender(flipCanvas),
       ]);
 
@@ -883,41 +884,27 @@ export async function analyzePortraitInBrowser(imageUrl: string): Promise<Analys
   let genderConfidence = Number(
     Math.max(0.5, Math.min(0.99, Math.max(avgMaleProb, 1 - avgMaleProb))).toFixed(3)
   );
+  let modelName = 'face-api ageGenderNet (tight face crop)';
 
-  // Primary high-accuracy gender pass: FairFace ViT (ONNX q8) on the tight face crop
-  // (strong accuracy on side profiles, B&W lighting, and long-haired men).
+  // Primary high-accuracy gender pass: FairFace ViT (ONNX q8) strictly on the tight 224x224 face_crop
   try {
     const fairFace = await getFairFaceGenderClassifier();
-    if (fairFace) {
-      const fPadX = box.width * 0.06;
-      const fPadY = box.height * 0.06;
-      const fx1 = Math.max(0, Math.floor(box.x - fPadX));
-      const fy1 = Math.max(0, Math.floor(box.y - fPadY));
-      const fx2 = Math.min(width, Math.ceil(box.x + box.width + fPadX));
-      const fy2 = Math.min(height, Math.ceil(box.y + box.height + fPadY));
-      const fw = Math.max(32, fx2 - fx1);
-      const fh = Math.max(32, fy2 - fy1);
-
-      const ffCanvas = document.createElement('canvas');
-      ffCanvas.width = fw;
-      ffCanvas.height = fh;
-      const ffCtx = ffCanvas.getContext('2d');
-      if (ffCtx) {
-        ffCtx.drawImage(canvas, fx1, fy1, fw, fh, 0, 0, fw, fh);
-        const rawImg = RawImage.fromCanvas(ffCanvas);
-        const outputs = await fairFace(rawImg);
-        if (Array.isArray(outputs) && outputs.length > 0) {
-          const top = outputs[0];
-          const isFemale = top.label.toLowerCase().includes('female');
-          actualGender = isFemale ? 'Female' : 'Male';
-          genderConfidence = Number(Math.max(0.5, Math.min(0.99, top.score)).toFixed(3));
-        }
+    if (fairFace && faceCropCtx) {
+      const rawImg = RawImage.fromCanvas(faceCropCanvas);
+      const outputs = await fairFace(rawImg);
+      if (Array.isArray(outputs) && outputs.length > 0) {
+        const top = outputs[0];
+        const isFemale = top.label.toLowerCase().includes('female');
+        actualGender = isFemale ? 'Female' : 'Male';
+        genderConfidence = Number(Math.max(0.5, Math.min(0.99, top.score)).toFixed(3));
+        modelName = 'FairFace ViT ONNX (q8 · tight face crop)';
       }
     }
   } catch {
-    // Gracefully keep multi-pass face-api gender prediction if offline or blocked
+    // Gracefully keep tight face-crop face-api gender prediction if offline or blocked
   }
 
+  // 2. Separate wide hair_crop analysis strictly for hair length
   const jawPoints = detection.landmarks.getJawOutline();
   const hair = analyzeHairLength(ctx, width, height, box, jawPoints);
   const facialHair = analyzeFacialHair(ctx, width, height, box, detection.landmarks);
@@ -925,7 +912,8 @@ export async function analyzePortraitInBrowser(imageUrl: string): Promise<Analys
     predictedAge,
     hair.hairLength,
     actualGender,
-    facialHair.hasFacialHair
+    facialHair.hasFacialHair,
+    genderConfidence
   );
 
   return {
@@ -942,6 +930,7 @@ export async function analyzePortraitInBrowser(imageUrl: string): Promise<Analys
     facialHairDescription: facialHair.facialHairDescription,
     actualGender,
     genderConfidence,
+    modelName,
     decision,
     latencyMs: Math.round(performance.now() - startTime),
   };

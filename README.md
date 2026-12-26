@@ -8,15 +8,18 @@ An interactive **Long Hair Identification** web application with on-device facia
 
 ## Core Decision Logic
 
-The system estimates four independent attributes from a portrait image (**Age**, **Hair Length**, **Facial Hair**, and **Actual Gender**) and classifies gender strictly from facial evidence:
+The system uses **two separate `224 × 224` crops**: a **tight `face_crop`** (for **Predicted Gender** and **Age Range** only) and a **wide `hair_crop`** (for **Hair Length** only), keeping hairstyle out of the gender classifier.
 
-1. **Facial Hair Check:** If a beard, mustache, goatee, or visible stubble is detected, the subject is confirmed as **Male** regardless of hair length or age.
-2. **Facial-Feature Prediction:** Otherwise, the model outputs the subject's **Actual Gender** based on facial structure (jawline, brow, eyes, face proportions). **Hair length and age never override gender.**
+1. **Facial Hair Check:** If a beard, mustache, goatee, or visible stubble is detected → **`Male`**.
+2. **High-Confidence Threshold (`p_female >= 0.80` or `<= 0.20`):** Output **`Female`** or **`Male`** strictly from the tight face crop.
+3. **Low Confidence (`0.20 < p_female < 0.80`):** Return **`Uncertain`** instead of forcing a guess on side profiles or ambiguous angles.
 
-| Facial Hair | Hair Length | Age | Rule Triggered | Final Output |
-| :--- | :--- | :--- | :--- | :--- |
-| **Detected** | Long / Short | Any | `FACIAL_HAIR_MALE` | **Male** |
-| None | Long / Short | Any | `ACTUAL_GENDER_PASSTHROUGH` | **Actual Gender** |
+| Facial Hair | `p_female` (Tight Face Crop) | Rule Triggered | Final Output |
+| :--- | :--- | :--- | :--- |
+| **Detected** | Any | `FACIAL_HAIR_MALE` | **Male** |
+| None | `>= 0.80` | `ACTUAL_GENDER_PASSTHROUGH` | **Female** |
+| None | `<= 0.20` | `ACTUAL_GENDER_PASSTHROUGH` | **Male** |
+| None | `0.20 < p_female < 0.80` | `LOW_CONFIDENCE_UNCERTAIN` | **Uncertain** |
 
 ---
 

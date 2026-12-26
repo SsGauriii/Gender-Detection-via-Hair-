@@ -28,19 +28,22 @@ interface EvaluatorViewProps {
 function GenderConfidenceBar({
   confidence,
   confirmedByBeard,
+  isUncertain,
 }: {
   confidence: number;
   confirmedByBeard: boolean;
+  isUncertain: boolean;
 }) {
   const pct = Math.max(0, Math.min(100, Math.round(confidence * 100)));
-  const lowConf = !confirmedByBeard && confidence < 0.72;
 
   return (
     <div className="space-y-1.5">
       <div className="relative h-2.5 w-full overflow-hidden bg-[#F0F1F3]">
+        {/* 80% threshold marker */}
+        <div className="absolute inset-y-0 left-[80%] z-10 w-px bg-[#27272A]/45" />
         <div
           className={`h-full transition-all duration-200 ${
-            lowConf ? 'bg-[#855A1F]' : 'bg-[#2F6652]'
+            isUncertain ? 'bg-[#855A1F]' : 'bg-[#2F6652]'
           }`}
           style={{ width: `${confirmedByBeard ? Math.max(pct, 90) : pct}%` }}
         />
@@ -50,9 +53,9 @@ function GenderConfidenceBar({
         <span className="font-medium text-[#27272A]">
           {confirmedByBeard
             ? 'Confirmed by facial hair'
-            : lowConf
-              ? `Low confidence (${pct}%) — try frontal photo`
-              : `Facial-feature confidence: ${pct}%`}
+            : isUncertain
+              ? `Uncertain (${pct}% < 80%) — try frontal photo`
+              : `High confidence (${pct}% ≥ 80%)`}
         </span>
         <span>100%</span>
       </div>
@@ -276,7 +279,7 @@ export function EvaluatorView({
                     <p className="mt-1 font-mono text-2xl font-semibold text-[#D4D7DC]">—</p>
                   </div>
                   <div className="border-t border-[#F0F1F3] pl-1 pt-3">
-                    <p className="text-[11px] text-[#71717A]">Actual Gender</p>
+                    <p className="text-[11px] text-[#71717A]">Predicted Gender</p>
                     <p className="mt-1 font-mono text-2xl font-semibold text-[#D4D7DC]">—</p>
                   </div>
                 </div>
@@ -317,7 +320,7 @@ export function EvaluatorView({
                       </p>
                     </div>
                     <div className="border-t border-[#E4E6E9] pl-4 pt-3.5">
-                      <p className="text-[11px] text-[#71717A]">Actual Gender</p>
+                      <p className="text-[11px] text-[#71717A]">Predicted Gender</p>
                       <p className="mt-1 text-2xl font-semibold tracking-tight text-[#18181B]">
                         {activeResult.actualGender}
                       </p>
@@ -342,6 +345,7 @@ export function EvaluatorView({
                     <GenderConfidenceBar
                       confidence={activeResult.genderConfidence}
                       confirmedByBeard={activeResult.decision.facialHairConfirmed}
+                      isUncertain={activeResult.decision.isUncertain}
                     />
                   </div>
                 </div>
@@ -359,10 +363,11 @@ export function EvaluatorView({
                 <div className="space-y-2 py-4 text-xs text-[#71717A]">
                   <p className="font-medium text-[#3F3F46]">Decision rule summary</p>
                   <p className="leading-relaxed">
-                    If facial hair (beard, mustache, or stubble) is detected, the output is
-                    confirmed as <span className="font-medium text-[#18181B]">Male</span>.
-                    Otherwise, gender is predicted directly from facial features—hair length and
-                    age never override the result.
+                    Gender and age use a tight <span className="font-medium text-[#18181B]">face crop</span>;
+                    hair length uses a separate wide <span className="font-medium text-[#18181B]">hair ROI</span>.
+                    If facial hair is detected, output is <span className="font-medium text-[#18181B]">Male</span>.
+                    Otherwise, confidence ≥ <span className="font-mono">80%</span> outputs Male/Female, and lower
+                    confidence returns <span className="font-medium text-[#855A1F]">Uncertain</span>.
                   </p>
                 </div>
               ) : (
@@ -380,10 +385,15 @@ export function EvaluatorView({
                           <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                           <span>Confirmed by facial hair</span>
                         </div>
+                      ) : activeResult.decision.isUncertain ? (
+                        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#855A1F]">
+                          <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+                          <span>Low confidence (&lt; 80%)</span>
+                        </div>
                       ) : (
                         <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2F6652]">
                           <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-                          <span>Facial-feature prediction</span>
+                          <span>High-confidence face crop</span>
                         </div>
                       )}
                       <p className="mt-0.5 font-mono text-[11px] text-[#71717A]">
@@ -402,18 +412,22 @@ export function EvaluatorView({
                     {activeResult.decision.explanation}
                   </p>
 
-                  {/* Actual -> Final compact diff line */}
+                  {/* Raw -> Final compact diff line */}
                   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-[#F0F1F3] pt-3 text-xs text-[#71717A]">
                     <span>
-                      Biological:{' '}
+                      Raw face head:{' '}
                       <strong className="font-medium text-[#18181B]">
-                        {activeResult.actualGender}
+                        {activeResult.actualGender} ({(activeResult.genderConfidence * 100).toFixed(0)}%)
                       </strong>
                     </span>
                     <span aria-hidden="true">→</span>
                     <span>
                       Final:{' '}
-                      <strong className="font-medium text-[#18181B]">
+                      <strong
+                        className={`font-medium ${
+                          activeResult.decision.isUncertain ? 'text-[#855A1F]' : 'text-[#18181B]'
+                        }`}
+                      >
                         {activeResult.decision.finalGender}
                       </strong>
                     </span>
@@ -421,7 +435,9 @@ export function EvaluatorView({
                     <span>
                       {activeResult.decision.facialHairConfirmed
                         ? 'Confirmed Male by beard/stubble'
-                        : 'Hair length ignored'}
+                        : activeResult.decision.isUncertain
+                          ? 'Below 80% threshold'
+                          : 'Hair crop excluded'}
                     </span>
                   </div>
                 </div>
@@ -467,7 +483,7 @@ export function EvaluatorView({
                   <th className="px-3 py-2.5 text-right">Age</th>
                   <th className="px-3 py-2.5">Hair Length</th>
                   <th className="px-3 py-2.5">Facial Hair</th>
-                  <th className="px-3 py-2.5">Actual</th>
+                  <th className="px-3 py-2.5">Predicted</th>
                   <th className="px-3 py-2.5">Rule Triggered</th>
                   <th className="px-3 py-2.5">Final Output</th>
                   <th className="px-5 py-2.5 text-right">Time</th>
@@ -508,11 +524,15 @@ export function EvaluatorView({
                     <td className="px-3 py-2.5 text-[#3F3F46]">{item.result.actualGender}</td>
                     <td className="px-3 py-2.5">
                       <span
-                        className="font-medium text-[#2F6652]"
+                        className={`font-medium ${
+                          item.result.decision.isUncertain ? 'text-[#855A1F]' : 'text-[#2F6652]'
+                        }`}
                       >
                         {item.result.decision.facialHairConfirmed
                           ? 'Facial hair → Male'
-                          : 'Facial features'}
+                          : item.result.decision.isUncertain
+                            ? 'Uncertain (< 80%)'
+                            : 'Face crop (≥ 80%)'}
                       </span>
                     </td>
                     <td className="px-3 py-2.5 font-semibold text-[#18181B]">
