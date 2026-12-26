@@ -5,18 +5,6 @@ An end-to-end **Long Hair Identification** application combining a live interact
 **Live Website (GitHub Pages):** `https://<your-username>.github.io/<your-repo-name>/` *(replace after enabling GitHub Pages)*
 
 ---
-
-## Free Live Hosting on GitHub Pages
-
-This repository includes `.github/workflows/deploy.yml` so you can host the web app completely free on GitHub Pages:
-
-1. Push this repository to GitHub (branch `main`).
-2. Open your repo on GitHub → **Settings** → **Pages**.
-3. Under **Build and deployment → Source**, select **GitHub Actions**.
-4. Wait ~1 minute for the **Deploy to GitHub Pages** workflow under the **Actions** tab to turn green — your live URL will appear right there (`https://<your-username>.github.io/<your-repo-name>/`).
-
-> Note: GitHub Pages hosts static sites only, so built-in sample portraits, face/hair bounding boxes, the interactive Rule Engine simulator, and the **Download ZIP** PyTorch/Streamlit repository all work in the browser. For live photo uploads with full ML inference, click **Download ZIP** and deploy `app.py` for free on [Streamlit Community Cloud](https://share.streamlit.io).
-
 ---
 
 ## Core Conditional Logic
@@ -87,42 +75,7 @@ flowchart LR
 
 ---
 
-## Run Locally (Web App)
 
-1. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-2. **Configure environment variables:**
-   Copy `.env.example` to `.env` and set your `GEMINI_API_KEY`.
-
-3. **Start the development server:**
-   ```bash
-   npm run dev
-   ```
-   Open `http://localhost:3000`.
-
-4. **Production build:**
-   ```bash
-   npm run build
-   npm start
-   ```
-
----
-
-## Deploy the Companion PyTorch / Streamlit App
-
-1. Open the live web app and click **Download ZIP** in the top navigation bar.
-2. Unzip the archive and install the pinned cloud dependencies:
-   ```bash
-   pip install -r requirements.txt
-   python utils.py   # Runs boundary unit tests for ages 19, 20, 25, 30, 31
-   streamlit run app.py
-   ```
-3. Push the unzipped folder to GitHub, then deploy `app.py` at [share.streamlit.io](https://share.streamlit.io).
-
----
 
 ## License
 
