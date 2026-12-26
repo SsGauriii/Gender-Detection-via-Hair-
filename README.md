@@ -2,7 +2,7 @@
 
 An end-to-end **Long Hair Identification** application combining a live interactive web workbench (React, Vite, Express, Gemini Vision) with a complete, downloadable **PyTorch + OpenCV + Streamlit** repository ready for Streamlit Community Cloud or Hugging Face Spaces.
 
-**Live Website (GitHub Pages):** `https://<your-username>.github.io/<your-repo-name>/` *(replace after enabling GitHub Pages)*
+**Live Website (GitHub Pages):** ` https://ssgauriii.github.io/Gender-Detection-via-Hair-/
 
 ---
 ---
